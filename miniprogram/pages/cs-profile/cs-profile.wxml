@@ -1,0 +1,44 @@
+<!-- pages/cs-profile/cs-profile.wxml -->
+<view class="container">
+  <view wx:if="{{loading}}" class="loading-container">
+    <van-loading size="40rpx" color="#27ae60" />
+    <text>加载中...</text>
+  </view>
+
+  <block wx:else>
+    <!-- 客服信息卡片 -->
+    <view class="profile-card">
+      <view class="avatar-section">
+        <image class="avatar" src="{{csProfile.avatar ? (cdnBaseUrl + csProfile.avatar) : '/assets/icons/default-avatar.png'}}" mode="aspectFill" />
+        <view class="cs-badge" wx:if="{{csProfile.csNumber}}">{{csProfile.csNumber}}</view>
+      </view>
+      <view class="info-section">
+        <view class="name">{{csProfile.nickname || '客服'}}</view>
+        <view class="merchant-name" wx:if="{{csProfile.merchantName}}">
+          <i class="fas fa-store"></i> {{csProfile.merchantName}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 技能标签 -->
+    <view class="section" wx:if="{{skills.length > 0}}">
+      <view class="section-title">擅长领域</view>
+      <view class="skills-container">
+        <view class="skill-tag" wx:for="{{skills}}" wx:key="index">{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 个人简介 -->
+    <view class="section" wx:if="{{csProfile.bio}}">
+      <view class="section-title">个人简介</view>
+      <view class="bio-content">{{csProfile.bio}}</view>
+    </view>
+
+    <!-- 联系客服按钮 -->
+    <view class="action-section">
+      <van-button type="primary" round block size="large" bindtap="contactCs">
+        <i class="fas fa-comments"></i> 联系客服
+      </van-button>
+    </view>
+  </block>
+</view>

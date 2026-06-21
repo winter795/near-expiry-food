@@ -1,0 +1,72 @@
+<!--pages/register/register.wxml-->
+<view class="container">
+  <!-- Logo -->
+  <view class="logo-area">
+    <image class="logo" src="/assets/icons/logo.png" mode="aspectFit"></image>
+    <view class="app-name">临食购</view>
+    <view class="app-desc">临期食品 省钱又环保</view>
+  </view>
+
+  <!-- 注册表单 -->
+  <view class="register-form">
+    <view class="form-item">
+      <van-icon name="phone" size="40rpx" color="#27ae60" />
+      <input
+        class="form-input"
+        placeholder="请输入手机号"
+        type="number"
+        maxlength="11"
+        bindinput="onPhoneInput"
+      />
+    </view>
+    <view class="form-item">
+      <van-icon name="user-o" size="40rpx" color="#27ae60" />
+      <input
+        class="form-input"
+        placeholder="请输入用户名"
+        bindinput="onUsernameInput"
+      />
+    </view>
+    <view class="form-item">
+      <van-icon name="lock" size="40rpx" color="#27ae60" />
+      <input
+        class="form-input"
+        placeholder="请输入密码"
+        password="{{!showPassword}}"
+        bindinput="onPasswordInput"
+      />
+      <view class="eye-btn" bindtap="togglePassword">
+        <van-icon name="{{showPassword ? 'eye-o' : 'closed-eye'}}" size="40rpx" color="#999" />
+      </view>
+    </view>
+    <view class="form-item">
+      <van-icon name="lock" size="40rpx" color="#27ae60" />
+      <input
+        class="form-input"
+        placeholder="请再次输入密码"
+        password="{{!showConfirmPassword}}"
+        bindinput="onConfirmPasswordInput"
+      />
+      <view class="eye-btn" bindtap="toggleConfirmPassword">
+        <van-icon name="{{showConfirmPassword ? 'eye-o' : 'closed-eye'}}" size="40rpx" color="#999" />
+      </view>
+    </view>
+
+    <van-button
+      type="primary"
+      block
+      round
+      custom-class="register-btn-vant"
+      bind:click="handleRegister"
+      loading="{{registering}}"
+    >
+      注册
+    </van-button>
+
+    <view class="extra-btns">
+      <text class="link-btn" bindtap="goToLogin">已有账号？去登录</text>
+    </view>
+  </view>
+</view>
+
+<van-toast id="van-toast" />

@@ -1,0 +1,34 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Build outputs
+backend/target/
+frontend/dist/
+
+# Dependencies
+frontend/node_modules/
+miniprogram/node_modules/
+node_modules/
+
+# Mini program build
+miniprogram/miniprogram_npm/
+
+# Sensitive config
+backend/src/main/resources/application.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Uploads
+uploads/
+
+# Doc tools (not project dependencies)
+package.json
+package-lock.json

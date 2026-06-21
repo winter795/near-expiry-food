@@ -1,0 +1,181 @@
+/* pages/shopInfo/shopInfo.wxss */
+
+page {
+  background-color: #f5f5f5;
+}
+
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+/* 加载状态 */
+.loading-wrap {
+  padding-top: 200rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 店铺信息内容 */
+.shop-info-content {
+  padding-top: 24rpx;
+  padding-bottom: 40rpx;
+}
+
+/* Logo卡片 */
+.info-card {
+  background-color: #fff;
+  margin: 24rpx;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  text-align: center;
+}
+
+.logo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo-wrap {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+}
+
+.shop-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.shop-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.shop-badge {
+  background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+  color: #fff;
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.approval-status {
+  display: flex;
+  justify-content: center;
+}
+
+.status-text {
+  font-size: 24rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.status-text.approved {
+  background-color: #e8f5e9;
+  color: #27ae60;
+}
+
+.status-text.pending {
+  background-color: #fff3e0;
+  color: #ff9800;
+}
+
+.status-text.rejected {
+  background-color: #ffebee;
+  color: #e53935;
+}
+
+/* 信息区块 */
+.info-section {
+  background-color: #fff;
+  margin: 0 24rpx 24rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.info-list {
+  padding: 8rpx 0;
+}
+
+.info-item {
+  display: flex;
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #666;
+  width: 160rpx;
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+  word-break: break-all;
+}
+
+/* 图片区域 */
+.image-section {
+  padding: 20rpx 24rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.image-label {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.license-img {
+  width: 100%;
+  border-radius: 12rpx;
+  background-color: #f5f5f5;
+}
+
+/* 公告内容 */
+.announcement-content {
+  padding: 24rpx;
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+  background-color: #fafafa;
+}
+
+/* 空状态 */
+.empty-state {
+  padding-top: 200rpx;
+}

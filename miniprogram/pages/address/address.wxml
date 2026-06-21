@@ -1,0 +1,97 @@
+<!--pages/address/address.wxml-->
+<view class="container">
+  <!-- 地址列表 -->
+  <view class="address-list" wx:if="{{addresses.length > 0}}">
+    <view
+      class="address-card {{item.isDefault ? 'default' : ''}} {{selectedAddressId === item.id ? 'selected' : ''}}"
+      wx:for="{{addresses}}"
+      wx:key="id"
+      bindtap="onCardTap"
+      data-id="{{item.id}}"
+    >
+      <view class="address-select" catchtap="onSelectAddress" data-id="{{item.id}}">
+        <view class="select-radio {{selectedAddressId === item.id ? 'checked' : ''}}">
+          <view wx:if="{{selectedAddressId === item.id}}" class="radio-inner" />
+        </view>
+      </view>
+      <view class="address-info">
+        <view class="address-header">
+          <text class="address-name">{{item.receiverName}}</text>
+          <text class="address-phone">{{item.phone}}</text>
+          <text class="default-tag" wx:if="{{item.isDefault === 1}}">默认</text>
+        </view>
+        <view class="address-detail">{{item.displayAddress || (item.province + item.city + item.district + item.detail)}}</view>
+        <view class="address-actions" wx:if="{{!selectMode}}">
+          <text class="action-edit" catchtap="openDrawer" data-id="{{item.id}}">编辑</text>
+          <text class="action-delete" catchtap="deleteAddress" data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{addresses.length === 0 && !loading}}" class="empty-wrap">
+    <van-empty description="暂无收货地址" />
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <van-loading size="24px" color="#5F8B4C" />
+  </view>
+
+  <!-- 底部新增按钮 -->
+  <view class="add-btn" bindtap="openDrawer">新增收货地址</view>
+
+  <!-- 编辑抽屉 -->
+  <van-popup show="{{showDrawer}}" position="right" round bind:close="closeDrawer" custom-style="width:100%;height:100%;">
+    <view class="popup-inner">
+      <view class="popup-header">
+        <text class="popup-title">{{editingId ? '编辑地址' : '新增地址'}}</text>
+        <view class="popup-close" bindtap="closeDrawer">
+          <van-icon name="cross" size="22px" color="#5F7E55" />
+        </view>
+      </view>
+
+      <view class="popup-body">
+        <view class="form-group">
+          <text class="form-label">收货人</text>
+          <input class="form-input" placeholder="姓名" value="{{formData.name}}" bindinput="onNameInput" />
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">手机号码</text>
+          <input class="form-input" type="number" maxlength="11" placeholder="手机号" value="{{formData.phone}}" bindinput="onPhoneInput" />
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">所在地区</text>
+          <picker mode="region" bindchange="onRegionChange" value="{{formData.region}}">
+            <view class="picker-display">
+              <text>{{formData.region[0] || '请选择省市区'}}</text>
+              <text wx:if="{{formData.region[1]}}"> {{formData.region[1]}}</text>
+              <text wx:if="{{formData.region[2]}}"> {{formData.region[2]}}</text>
+              <van-icon name="arrow-down" size="14px" color="#5F8B4C" />
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">详细地址</text>
+          <input class="form-input" placeholder="街道、门牌号等" value="{{formData.detail}}" bindinput="onDetailInput" />
+        </view>
+
+        <view class="switch-row">
+          <text class="form-label" style="margin-bottom:0;">设为默认地址</text>
+          <view class="switch {{formData.isDefault ? 'active' : ''}}" bindtap="toggleDefault">
+            <view class="switch-knob" />
+          </view>
+        </view>
+      </view>
+
+      <view class="popup-footer">
+        <view class="btn-delete-drawer" wx:if="{{editingId}}" bindtap="deleteAddress">删除</view>
+        <view class="btn-save" bindtap="saveAddress">保存</view>
+      </view>
+    </view>
+  </van-popup>
+</view>

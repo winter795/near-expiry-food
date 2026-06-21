@@ -1,0 +1,73 @@
+<!--pages/messages/messages.wxml-->
+<view class="container">
+  <!-- 消息分类 tabs -->
+  <van-tabs active="{{ currentTab }}" bind:change="onTabChange" color="#27ae60" sticky>
+    <van-tab title="系统消息" name="announcement">
+      <view wx:if="{{unreadCounts.announcement > 0}}" class="tab-badge">{{unreadCounts.announcement > 99 ? '99+' : unreadCounts.announcement}}</view>
+    </van-tab>
+    <van-tab title="客服消息" name="cs">
+      <view wx:if="{{unreadCounts.cs > 0}}" class="tab-badge">{{unreadCounts.cs > 99 ? '99+' : unreadCounts.cs}}</view>
+    </van-tab>
+  </van-tabs>
+
+  <!-- 一键已读按钮 -->
+  <view class="toolbar" wx:if="{{messages.length > 0 && currentTab === 'announcement'}}">
+    <van-button size="small" round type="default" bind:click="markAllRead">一键已读</van-button>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view scroll-y class="message-list">
+    <view wx:if="{{messages.length === 0}}" class="empty-state">
+      <van-icon name="bell" size="80rpx" color="#ccc" />
+      <view class="empty-text">暂无消息</view>
+    </view>
+
+    <view
+      class="message-item {{item.isRead === 'read' ? 'read' : ''}}"
+      wx:for="{{messages}}"
+      wx:key="id"
+      wx:if="{{currentTab === 'announcement'}}"
+      bindtap="viewDetail"
+      data-item="{{item}}"
+    >
+      <view class="message-icon">
+        <van-icon wx:if="{{item.category === 'announcement' || item.type === 'announcement'}}" name="volume" size="40rpx" color="#27ae60" />
+        <van-icon wx:elif="{{item.category === 'order' || item.type === 'order' || item.type === 'refund' || item.type === 'return_reply' || item.type === 'payment_success' || item.type === 'new_order'}}" name="orders-o" size="40rpx" color="#3498db" />
+        <van-icon wx:else name="chat-o" size="40rpx" color="#f39c12" />
+      </view>
+      <view class="message-content">
+        <view class="message-title">{{item.title}}</view>
+        <view class="message-desc">{{item.content}}</view>
+        <view class="message-time">{{item.createdAt}}</view>
+      </view>
+      <view class="unread-dot" wx:if="{{item.isRead === 'unread'}}"></view>
+    </view>
+
+    <!-- 客服消息列表 -->
+    <view
+      class="message-item {{item.csUnreadCount > 0 ? '' : 'read'}}"
+      wx:for="{{messages}}"
+      wx:key="id"
+      wx:if="{{currentTab === 'cs'}}"
+      bindtap="goToChat"
+      data-id="{{item.id}}"
+    >
+      <view class="cs-avatar">
+        <image wx:if="{{item.csAvatar}}" src="{{item.csAvatar}}" mode="aspectFill" />
+        <van-icon wx:else name="service-o" size="40rpx" color="#07c160" />
+      </view>
+      <view class="message-content">
+        <view class="message-title">
+          <text>{{item.csNickname || '客服'}}</text>
+          <text wx:if="{{item.csMerchantName}}" class="merchant-tag">{{item.csMerchantName}}</text>
+        </view>
+        <view class="message-desc">点击与客服沟通</view>
+        <view class="message-time">{{item.updatedAt}}</view>
+      </view>
+      <view class="unread-dot" wx:if="{{item.csUnreadCount > 0}}"></view>
+    </view>
+  </scroll-view>
+
+</view>
+
+<van-toast id="van-toast" />

@@ -1,0 +1,281 @@
+/* pages/address/address.wxss */
+
+/* 页面容器 */
+.container {
+  min-height: 100vh;
+  background-color: #f5f7f0;
+  padding: 0 16px 100px;
+}
+
+/* 地址列表 */
+.address-list {
+  margin-top: 8px;
+}
+
+.address-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 24rpx;
+  padding: 36rpx;
+  margin-bottom: 28rpx;
+  border: 1px solid rgba(170, 190, 140, 0.25);
+  display: flex;
+  gap: 24rpx;
+  box-shadow: 0 4rpx 12rpx -4rpx rgba(40, 60, 20, 0.06);
+}
+
+.address-card.selected {
+  border: 3rpx solid #5F8B4C;
+  background: rgba(95, 139, 76, 0.12);
+}
+
+.address-select {
+  width: 48rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 4rpx;
+}
+
+.select-radio {
+  width: 40rpx;
+  height: 40rpx;
+  border: 4rpx solid #bccdae;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.select-radio.checked {
+  border-color: #5F8B4C;
+}
+
+.radio-inner {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background-color: #5F8B4C;
+}
+
+.address-info {
+  flex: 1;
+}
+
+.address-header {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 12rpx;
+}
+
+.address-name {
+  font-weight: 650;
+  font-size: 30rpx;
+  color: #1F3A2C;
+}
+
+.address-phone {
+  color: #4F7350;
+  font-size: 26rpx;
+}
+
+.default-tag {
+  background: #D9B382;
+  padding: 4rpx 20rpx;
+  border-radius: 30rpx;
+  font-size: 22rpx;
+  color: #1F3F1F;
+  margin-left: 8rpx;
+}
+
+.address-detail {
+  font-size: 26rpx;
+  color: #2E4A2E;
+  line-height: 1.5;
+  margin-bottom: 16rpx;
+}
+
+.address-actions {
+  display: flex;
+  gap: 32rpx;
+  font-size: 24rpx;
+  color: #6F8E6A;
+}
+
+.action-edit, .action-delete {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+/* 空状态 */
+.empty-wrap {
+  padding-top: 120rpx;
+}
+
+/* 加载 */
+.loading-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx;
+}
+
+/* 底部添加按钮 */
+.add-btn {
+  position: fixed;
+  bottom: 40rpx;
+  left: 32rpx;
+  right: 32rpx;
+  background: #5F8B4C;
+  padding: 32rpx;
+  border-radius: 48rpx;
+  font-weight: 600;
+  color: white;
+  text-align: center;
+  box-shadow: 0 20rpx 40rpx -12rpx #60834e;
+  font-size: 30rpx;
+}
+
+/* van-popup 内部布局 */
+.popup-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 56rpx 40rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 48rpx;
+}
+
+.popup-title {
+  font-size: 36rpx;
+  font-weight: 650;
+  color: #1B4721;
+}
+
+.popup-close {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.form-group {
+  margin-bottom: 40rpx;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #2E5432;
+  margin-bottom: 12rpx;
+  display: block;
+  font-size: 28rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0 36rpx;
+  background: rgba(255, 255, 250, 0.8);
+  border: 3rpx solid #b6caa8;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  color: #1F3A2C;
+  box-sizing: border-box;
+}
+
+.picker-display {
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0 36rpx;
+  background: rgba(255, 255, 250, 0.8);
+  border: 3rpx solid #b6caa8;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  color: #1F3A2C;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+}
+
+.switch {
+  width: 100rpx;
+  height: 56rpx;
+  background: #c0d2b2;
+  border-radius: 30px;
+  position: relative;
+  transition: 0.2s;
+}
+
+.switch.active {
+  background: #5F8B4C;
+}
+
+.switch-knob {
+  width: 44rpx;
+  height: 44rpx;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 6rpx;
+  left: 6rpx;
+  transition: 0.2s;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.15);
+}
+
+.switch.active .switch-knob {
+  left: 50rpx;
+}
+
+.popup-footer {
+  margin-top: auto;
+  display: flex;
+  gap: 24rpx;
+  padding-top: 40rpx;
+}
+
+.btn-save {
+  flex: 1;
+  padding: 32rpx;
+  background: #5F8B4C;
+  border: none;
+  border-radius: 48rpx;
+  font-weight: 600;
+  color: white;
+  text-align: center;
+  font-size: 30rpx;
+}
+
+.btn-delete-drawer {
+  padding: 32rpx 48rpx;
+  background: transparent;
+  border: 3rpx solid #d4a0a0;
+  border-radius: 48rpx;
+  color: #a05040;
+  font-size: 28rpx;
+}

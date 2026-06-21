@@ -1,0 +1,196 @@
+<!--pages/customer_chat/customer_chat.wxml-->
+<view class="chat-container">
+  <!-- 客服信息头部 -->
+  <view class="cs-header" bindtap="viewCsProfile">
+    <view class="cs-avatar">
+      <image wx:if="{{csAvatar}}" src="{{csAvatar}}" mode="aspectFill" />
+      <text wx:else>服</text>
+    </view>
+    <view class="cs-info">
+      <view class="cs-name">
+        <text>{{csNickname || '客服'}}</text>
+        <text wx:if="{{csMerchantName}}" class="merchant-tag">{{csMerchantName}}</text>
+      </view>
+      <view class="cs-tip">点击查看客服资料</view>
+    </view>
+    <view class="cs-arrow">
+      <van-icon name="arrow" size="20px" color="#999" />
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view
+    id="message-list"
+    class="message-list {{sharedProduct ? 'with-product-card' : ''}}"
+    scroll-y
+    scroll-into-view="{{scrollIntoView}}"
+    enhanced
+    show-scrollbar="{{false}}"
+  >
+    <!-- 无消息提示 -->
+    <view class="empty-tip" wx:if="{{messages.length === 0}}">
+      <text>暂无消息，开始对话吧</text>
+    </view>
+
+    <!-- 消息项 -->
+    <view
+      class="message-item {{item.senderRole === 'customer' || item.senderRole === undefined ? 'self-msg' : ''}}"
+      wx:for="{{messages}}"
+      wx:key="id"
+      id="msg-{{item.id}}"
+    >
+      <!-- 客服发送的消息 (senderRole === 'cs') -->
+      <block wx:if="{{item.senderRole === 'cs'}}">
+        <view class="msg-left-side">
+          <view class="msg-avatar service-avatar">
+            <image wx:if="{{item.senderAvatar}}" src="{{item.senderAvatar}}" mode="aspectFill" />
+            <text wx:else>服</text>
+          </view>
+          <view class="msg-wrapper">
+            <view class="msg-sender">{{item.senderNickname || '客服'}}</view>
+            <view class="msg-bubble" wx:if="{{item.messageType === 'image'}}">
+              <image class="msg-image" src="{{item.imageUrl}}" mode="widthFix" bindtap="previewImage" data-url="{{item.imageUrl}}" />
+            </view>
+            <view class="msg-bubble product-card-bubble" wx:elif="{{item.messageType === 'product'}}">
+              <view class="product-card">
+                <image class="product-card-img" src="{{item.productImage ? (item.productImage.startsWith('http') ? item.productImage : baseUrl + item.productImage) : '/assets/icons/product.png'}}" mode="aspectFill" />
+                <view class="product-card-info">
+                  <view class="product-card-name">{{item.productName}}</view>
+                  <view class="product-card-price">¥{{item.productPrice}}</view>
+                </view>
+                <view class="product-card-view" bindtap="viewProductCard" data-id="{{item.productId}}">查看</view>
+              </view>
+            </view>
+            <view class="msg-bubble" wx:else>{{item.content}}</view>
+            <view class="msg-time">{{item.time}}</view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 顾客发送的消息 (senderRole === 'customer') -->
+      <block wx:elif="{{item.senderRole === 'customer'}}">
+        <view class="msg-right-side">
+          <view class="msg-wrapper">
+            <view class="msg-bubble self-bubble" wx:if="{{item.messageType === 'image'}}">
+              <image class="msg-image" src="{{item.imageUrl}}" mode="widthFix" bindtap="previewImage" data-url="{{item.imageUrl}}" />
+            </view>
+            <view class="msg-bubble self-bubble product-card-bubble" wx:elif="{{item.messageType === 'product'}}">
+              <view class="product-card">
+                <image class="product-card-img" src="{{item.productImage ? (item.productImage.startsWith('http') ? item.productImage : baseUrl + item.productImage) : '/assets/icons/product.png'}}" mode="aspectFill" />
+                <view class="product-card-info">
+                  <view class="product-card-name">{{item.productName}}</view>
+                  <view class="product-card-price">¥{{item.productPrice}}</view>
+                </view>
+                <view class="product-card-view" bindtap="viewProductCard" data-id="{{item.productId}}">查看</view>
+              </view>
+            </view>
+            <view class="msg-bubble self-bubble" wx:else>{{item.content}}</view>
+            <view class="msg-time self-time">{{item.time}}</view>
+          </view>
+          <view class="msg-avatar user-avatar">
+            <image wx:if="{{item.senderAvatar}}" src="{{item.senderAvatar}}" mode="aspectFill" />
+            <text wx:else>我</text>
+          </view>
+        </view>
+      </block>
+
+      <!-- 商家发送的消息 -->
+      <block wx:elif="{{item.senderRole === 'merchant'}}">
+        <view class="msg-left-side">
+          <view class="msg-avatar service-avatar">
+            <image wx:if="{{item.senderAvatar}}" src="{{item.senderAvatar}}" mode="aspectFill" />
+            <text wx:else>商</text>
+          </view>
+          <view class="msg-wrapper">
+            <view class="msg-sender">{{item.senderNickname || '商家'}}</view>
+            <view class="msg-bubble" wx:if="{{item.messageType === 'image'}}">
+              <image class="msg-image" src="{{item.imageUrl}}" mode="widthFix" bindtap="previewImage" data-url="{{item.imageUrl}}" />
+            </view>
+            <view class="msg-bubble product-card-bubble" wx:elif="{{item.messageType === 'product'}}">
+              <view class="product-card">
+                <image class="product-card-img" src="{{item.productImage ? (item.productImage.startsWith('http') ? item.productImage : baseUrl + item.productImage) : '/assets/icons/product.png'}}" mode="aspectFill" />
+                <view class="product-card-info">
+                  <view class="product-card-name">{{item.productName}}</view>
+                  <view class="product-card-price">¥{{item.productPrice}}</view>
+                </view>
+                <view class="product-card-view" bindtap="viewProductCard" data-id="{{item.productId}}">查看</view>
+              </view>
+            </view>
+            <view class="msg-bubble" wx:else>{{item.content}}</view>
+            <view class="msg-time">{{item.time}}</view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 兼容旧数据：默认顾客消息 -->
+      <block wx:else>
+        <view class="msg-right-side">
+          <view class="msg-wrapper">
+            <view class="msg-bubble self-bubble" wx:if="{{item.messageType === 'image'}}">
+              <image class="msg-image" src="{{item.imageUrl}}" mode="widthFix" bindtap="previewImage" data-url="{{item.imageUrl}}" />
+            </view>
+            <view class="msg-bubble self-bubble product-card-bubble" wx:elif="{{item.messageType === 'product'}}">
+              <view class="product-card">
+                <image class="product-card-img" src="{{item.productImage ? (item.productImage.startsWith('http') ? item.productImage : baseUrl + item.productImage) : '/assets/icons/product.png'}}" mode="aspectFill" />
+                <view class="product-card-info">
+                  <view class="product-card-name">{{item.productName}}</view>
+                  <view class="product-card-price">¥{{item.productPrice}}</view>
+                </view>
+                <view class="product-card-view" bindtap="viewProductCard" data-id="{{item.productId}}">查看</view>
+              </view>
+            </view>
+            <view class="msg-bubble self-bubble" wx:else>{{item.content}}</view>
+            <view class="msg-time self-time">{{item.time}}</view>
+          </view>
+          <view class="msg-avatar user-avatar">
+            <image wx:if="{{userAvatar}}" src="{{userAvatar}}" mode="aspectFill" />
+            <text wx:else>我</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading-more" wx:if="{{loading}}">
+      <van-loading size="20px" color="#27ae60" />
+    </view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <view class="input-left">
+      <view class="add-btn" bindtap="chooseImage">
+        <van-icon name="photo-o" size="40rpx" color="#666" />
+      </view>
+    </view>
+    <!-- 待发送图片预览 -->
+    <view class="pending-image-wrap" wx:if="{{pendingImage}}">
+      <image class="pending-image" src="{{pendingImage}}" mode="aspectFill" />
+      <view class="pending-image-remove" bindtap="removePendingImage">×</view>
+    </view>
+    <input
+      class="input-box"
+      type="text"
+      placeholder="请输入内容..."
+      value="{{inputText}}"
+      bindinput="onInputChange"
+      confirm-type="send"
+      bindconfirm="onSendTap"
+    />
+    <button class="send-btn" bindtap="onSendTap">发送</button>
+  </view>
+
+  <!-- 食品分享卡片 -->
+  <view class="product-share-card" wx:if="{{sharedProduct}}" bindtap="onProductCardTap">
+    <view class="product-share-content">
+      <image class="product-share-image" src="{{sharedProduct.image ? (sharedProduct.image.startsWith('http') ? sharedProduct.image : baseUrl + sharedProduct.image) : '/assets/icons/product.png'}}" mode="aspectFill" />
+      <view class="product-share-info">
+        <view class="product-share-name">{{sharedProduct.name}}</view>
+        <view class="product-share-price">¥{{sharedProduct.price}}</view>
+      </view>
+      <view class="product-share-send" catchtap="sendWithProduct">发送</view>
+    </view>
+    <view class="product-share-tip">点击发送将食品信息发送给客服</view>
+  </view>
+
+</view>

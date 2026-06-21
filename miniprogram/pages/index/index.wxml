@@ -1,0 +1,304 @@
+<!--pages/index/index.wxml-->
+<view>
+  <!-- 公告弹窗 -->
+  <van-popup show="{{showAnnouncementPopup}}" round closeable position="center" bind:close="closeAnnouncementPopup">
+    <view class="announcement-popup">
+      <view class="popup-title">{{latestAnnouncement.title}}</view>
+      <view class="popup-content">{{latestAnnouncement.content}}</view>
+      <view class="popup-footer">
+        <van-button type="primary" round size="large" bind:click="closeAnnouncementPopup">我知道了</van-button>
+      </view>
+    </view>
+  </van-popup>
+
+  <!-- 搜索栏 - 置顶 -->
+  <view class="search-box">
+    <view class="search-input-wrap">
+      <image class="search-icon" src="/images/icons/搜索.png" mode="aspectFit" />
+      <input
+        class="search-input"
+        type="text"
+        value="{{searchKeyword}}"
+        placeholder="搜索临期食品"
+        confirm-type="search"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+        bindfocus="onSearchFocus"
+        bindblur="onSearchBlur"
+      />
+    </view>
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <!-- 搜索面板 -->
+  <view class="search-panel" wx:if="{{showSearchPanel}}">
+    <!-- 搜索历史 -->
+    <view class="search-section" wx:if="{{searchHistory.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">搜索历史</text>
+        <text class="clear-btn" bindtap="clearSearchHistory">清空</text>
+      </view>
+      <view class="tag-list">
+        <view
+          class="search-tag"
+          wx:for="{{searchHistory}}"
+          wx:key="index"
+          bindtap="onSearchItemTap"
+          data-keyword="{{item}}"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 热门搜索 -->
+    <view class="search-section">
+      <view class="section-header">
+        <text class="section-title">热门搜索</text>
+      </view>
+      <view class="tag-list">
+        <view
+          class="search-tag hot"
+          wx:for="{{hotSearchList}}"
+          wx:key="index"
+          bindtap="onSearchItemTap"
+          data-keyword="{{item}}"
+        >{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <swiper
+    class="banner-swiper"
+    indicator-dots
+    indicator-color="rgba(255,255,255,0.5)"
+    indicator-active-color="#fff"
+    autoplay
+    circular
+    interval="3000"
+    wx:if="{{banners.length > 0}}"
+  >
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <image
+        class="banner-image"
+        src="{{item.image}}"
+        mode="aspectFill"
+        lazy-load="{{true}}"
+        bindtap="onBannerClick"
+        data-url="{{item.link}}"
+      ></image>
+    </swiper-item>
+  </swiper>
+
+  <!-- 公告栏 - 垂直滚动轮播，只显示最新公告 -->
+  <view class="notice-bar" wx:if="{{announcements.length > 0}}">
+    <view class="notice-icon">📢</view>
+    <swiper vertical autoplay interval="3000" circular class="notice-swiper">
+      <swiper-item wx:for="{{announcements}}" wx:key="id" bindtap="onAnnouncementClick" data-item="{{item}}">
+        <text class="notice-text">{{item.title}}</text>
+      </swiper-item>
+    </swiper>
+    <text class="more-link" bindtap="gotoNoticeList">更多</text>
+  </view>
+
+  <!-- 分类筛选 - 4列网格 + 筛选按钮 -->
+  <view class="category-header">
+    <view class="category-grid">
+      <view
+        class="category-item {{currentCategory === '' ? 'active' : ''}}"
+        bindtap="onCategoryChange"
+        data-id=""
+      >
+        全部
+      </view>
+      <view
+        class="category-item {{currentCategory === item.id ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="id"
+        bindtap="onCategoryChange"
+        data-id="{{item.id}}"
+      >
+        {{item.name}}
+      </view>
+    </view>
+    <view class="filter-btn {{(expiryFilter || sortBy !== 'default' || priceRange) ? 'active' : ''}}" bindtap="showFilterPopup">
+      <van-icon name="filter-o" size="32rpx" />
+      <text>筛选</text>
+    </view>
+  </view>
+
+  <!-- 筛选弹窗 -->
+  <van-popup show="{{showFilter}}" position="top" bind:close="closeFilterPopup">
+    <view class="filter-popup">
+      <!-- 保质期筛选 -->
+      <view class="filter-section">
+        <view class="filter-title">保质期筛选</view>
+        <view class="filter-options">
+          <view class="filter-option {{expiryFilter === '' ? 'active' : ''}}" bindtap="selectExpiryFilter" data-value="">全部</view>
+          <view class="filter-option {{expiryFilter === 'urgent' ? 'active' : ''}}" bindtap="selectExpiryFilter" data-value="urgent">
+            即将过期
+            <text class="filter-desc">≤7天</text>
+          </view>
+          <view class="filter-option {{expiryFilter === '1month' ? 'active' : ''}}" bindtap="selectExpiryFilter" data-value="1month">
+            1个月内
+            <text class="filter-desc">8-30天</text>
+          </view>
+          <view class="filter-option {{expiryFilter === '1-3months' ? 'active' : ''}}" bindtap="selectExpiryFilter" data-value="1-3months">
+            1-3个月
+            <text class="filter-desc">31-90天</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 排序方式 -->
+      <view class="filter-section">
+        <view class="filter-title">排序方式</view>
+        <view class="filter-options">
+          <view class="filter-option {{sortBy === 'default' ? 'active' : ''}}" bindtap="selectSortBy" data-value="default">默认</view>
+          <view class="filter-option {{sortBy === 'expiry' ? 'active' : ''}}" bindtap="selectSortBy" data-value="expiry">
+            临期优先
+            <text class="filter-desc">按到期日期</text>
+          </view>
+          <view class="filter-option {{sortBy === 'price' ? 'active' : ''}}" bindtap="selectSortBy" data-value="price">
+            价格低到高
+          </view>
+        </view>
+      </view>
+
+      <!-- 价格区间 -->
+      <view class="filter-section">
+        <view class="filter-title">价格区间</view>
+        <view class="filter-options">
+          <view class="filter-option {{priceRange === '' ? 'active' : ''}}" bindtap="selectPriceRange" data-value="">全部</view>
+          <view class="filter-option {{priceRange === 'low' ? 'active' : ''}}" bindtap="selectPriceRange" data-value="low">
+            0-20元
+          </view>
+          <view class="filter-option {{priceRange === 'mid' ? 'active' : ''}}" bindtap="selectPriceRange" data-value="mid">
+            20-50元
+          </view>
+          <view class="filter-option {{priceRange === 'high' ? 'active' : ''}}" bindtap="selectPriceRange" data-value="high">
+            50元以上
+          </view>
+        </view>
+      </view>
+
+      <view class="filter-actions">
+        <van-button size="small" bindtap="resetFilter">重置</van-button>
+        <van-button type="primary" size="small" bindtap="applyFilter">确定</van-button>
+      </view>
+    </view>
+  </van-popup>
+
+  <!-- 食品列表 -->
+  <view class="product-list">
+    <!-- 骨架屏 -->
+    <view class="skeleton-list" wx:if="{{loading && products.length === 0}}">
+      <view class="skeleton-item" wx:for="{{[1,2,3,4,5,6]}}" wx:key="*this">
+        <view class="skeleton-img"></view>
+        <view class="skeleton-text"></view>
+        <view class="skeleton-text short"></view>
+      </view>
+    </view>
+    <!-- 真实食品列表 -->
+    <view
+      class="product-item"
+      wx:for="{{products}}"
+      wx:key="id"
+      bindtap="goToDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="product-image">
+        <image mode="aspectFill" src="{{item.image || '/assets/icons/product.png'}}" lazy-load="{{true}}"></image>
+      </view>
+      <view class="product-info">
+        <view class="product-name">
+{{item.name}}
+        </view>
+        <view class="product-desc">{{item.description || '优质临期食品超值优惠'}}</view>
+        <view class="product-meta">
+          <view class="price">{{item.price}}</view>
+          <view class="original-price" wx:if="{{item.originalPrice}}">{{item.originalPrice}}</view>
+        </view>
+        <view class="product-footer">
+          <view class="add-cart-btn" catchtap="addToCart" data-id="{{item.id}}">
+            <van-icon name="shopping-cart" size="32rpx" color="#fff" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{loading}}">
+    <van-loading size="20px" color="#27ae60" />
+    <text class="load-text">加载中...</text>
+  </view>
+  <view class="no-more" wx:if="{{!hasMore && products.length > 0}}">
+    <text>没有更多食品了</text>
+  </view>
+  <view class="empty" wx:if="{{products.length === 0 && !loading}}">
+    <van-empty description="暂无食品" />
+  </view>
+</view>
+
+<!-- 加入购物车 SKU选择弹窗 -->
+<van-popup show="{{showAddCartPopup}}" position="bottom" round closeable bind:close="closeAddCartPopup">
+  <view class="add-cart-popup" wx:if="{{addCartProduct}}">
+    <!-- 食品信息头部 -->
+    <view class="add-cart-header">
+      <image class="add-cart-product-img" src="{{addCartProduct.image || '/assets/icons/product.png'}}" mode="aspectFill" />
+      <view class="add-cart-product-info">
+        <view class="add-cart-product-name">{{addCartProduct.name}}</view>
+        <view class="add-cart-header-row">
+          <text class="add-cart-header-price">¥{{addCartPrice}}</text>
+          <text class="add-cart-header-stock" wx:if="{{addCartStock > 0}}">库存 {{addCartStock}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 规格组合选择 -->
+    <view class="add-cart-sku-section" wx:if="{{addCartCombinations.length > 0}}">
+      <view class="add-cart-section-title">选择规格</view>
+      <view class="add-cart-sku-list">
+        <view
+          class="add-cart-sku-item {{addCartSelectedIndex === index ? 'active' : ''}}"
+          wx:for="{{addCartCombinations}}"
+          wx:key="index"
+          catchtap="onAddCartSkuSelect"
+          data-index="{{index}}"
+        >
+          <view class="add-cart-sku-left">
+            <view class="add-cart-sku-check {{addCartSelectedIndex === index ? 'checked' : ''}}"></view>
+            <view class="add-cart-sku-info">
+              <text class="add-cart-sku-name">{{item.spec}}{{item.specUnit ? '/' + item.specUnit : ''}}<text wx:if="{{item.manufacturer}}" class="add-cart-sku-mfr"> · {{item.manufacturer}}</text></text>
+              <view class="add-cart-sku-meta">
+                <text class="add-cart-sku-date" wx:if="{{item.expiryDate}}">到期 {{item.expiryDate}}</text>
+                <text class="add-cart-sku-days {{item.remainingDays !== null && item.remainingDays <= 7 ? 'urgent' : item.remainingDays !== null && item.remainingDays <= 30 ? 'soon' : ''}}" wx:if="{{item.remainingDays !== null && item.remainingDays !== undefined}}">剩余{{item.remainingDays}}天</text>
+              </view>
+            </view>
+          </view>
+          <view class="add-cart-sku-right">
+            <text class="add-cart-sku-price">¥{{item.price}}</text>
+            <text class="add-cart-sku-stock" wx:if="{{item.stock > 0}}">剩{{item.stock}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作区 -->
+    <view class="add-cart-bottom-bar">
+      <view class="add-cart-qty-row">
+        <text class="add-cart-qty-label">数量</text>
+        <van-stepper value="{{addCartQuantity}}" min="1" max="{{addCartStock > 0 ? addCartStock : 999}}" bind:change="onAddCartQuantityChange" integer />
+      </view>
+      <view class="add-cart-total-row">
+        <text class="add-cart-total-label">价格合计</text>
+        <text class="add-cart-total-price">¥{{addCartTotalPrice}}</text>
+      </view>
+      <view class="add-cart-btn-wrap">
+        <van-button type="primary" round block bind:click="confirmAddToCart">加入购物车</van-button>
+      </view>
+    </view>
+  </view>
+</van-popup>
+
+<van-toast id="van-toast" />

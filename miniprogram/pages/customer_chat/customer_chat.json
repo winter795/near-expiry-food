@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "联系客服",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "van-loading": "/miniprogram_npm/@vant/weapp/loading/index"
+  }
+}

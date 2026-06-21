@@ -1,0 +1,54 @@
+<!--pages/login/login.wxml-->
+<view class="container">
+  <!-- Logo -->
+  <view class="logo-area">
+    <image class="logo" src="/assets/icons/logo.png" mode="aspectFit"></image>
+    <view class="app-name">临食购</view>
+    <view class="app-desc">临期食品 省钱又环保</view>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="login-form">
+    <view class="form-item">
+      <van-icon name="phone-o" size="40rpx" color="#27ae60" />
+      <input
+        class="form-input"
+        placeholder="请输入手机号"
+        bindinput="onPhoneInput"
+        type="number"
+        maxlength="11"
+      />
+    </view>
+    <view class="form-item">
+      <van-icon name="lock" size="40rpx" color="#27ae60" />
+      <input
+        class="form-input"
+        placeholder="请输入密码"
+        password="{{!showPassword}}"
+        bindinput="onPasswordInput"
+      />
+      <view class="eye-btn" bindtap="togglePassword">
+        <van-icon name="{{showPassword ? 'eye-o' : 'closed-eye'}}" size="40rpx" color="#999" />
+      </view>
+    </view>
+
+    <van-button
+      type="primary"
+      block
+      round
+      custom-class="login-btn-vant"
+      bind:click="handleLogin"
+      loading="{{logging}}"
+    >
+      登录
+    </van-button>
+
+    <view class="extra-btns">
+      <text class="link-btn" bindtap="goToRegister">注册账号</text>
+      <text class="divider">|</text>
+      <text class="link-btn" bindtap="goToHome">游客先逛逛</text>
+    </view>
+  </view>
+</view>
+
+<van-toast id="van-toast" />

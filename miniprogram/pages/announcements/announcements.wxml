@@ -1,0 +1,16 @@
+<!--pages/announcements/announcements.wxml-->
+<view class="container">
+  <view class="announcement-list" wx:if="{{announcements.length > 0}}">
+    <view class="announcement-item" wx:for="{{announcements}}" wx:key="id">
+      <view class="announcement-title">{{item.title}}</view>
+      <view class="announcement-content">{{item.content}}</view>
+      <view class="announcement-time">{{item.publishTime || item.createdAt}}</view>
+    </view>
+  </view>
+
+  <van-empty wx:if="{{announcements.length === 0 && !loading}}" description="暂无公告" />
+
+  <view class="loading" wx:if="{{loading}}">
+    <van-loading size="20px" color="#27ae60" />
+  </view>
+</view>

@@ -1,0 +1,619 @@
+/* pages/cart/cart.wxss */
+page {
+  height: 100%;
+  background-color: #f5f5f5;
+  overflow-y: hidden;
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0;
+  margin: 0;
+  background-color: #f5f5f5;
+}
+
+/* 加载中状态 */
+.loading-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+}
+
+.loading-text {
+  color: #999;
+  font-size: 26rpx;
+}
+
+.cart-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 20rpx 120rpx;
+  min-height: 0;
+  margin-top: 0;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* 隐藏滚动条 */
+.cart-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.cart-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.cart-list {
+  padding: 0;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.cart-item-left {
+  margin-right: 16rpx;
+}
+
+.cart-product-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  background-color: #f5f5f5;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.cart-product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-product-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cart-product-price {
+  color: #e67e22;
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.cart-product-stock {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.cart-product-sku {
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 6rpx;
+}
+
+.cart-product-expiry {
+  margin-bottom: 6rpx;
+}
+
+.expiry-label {
+  font-size: 22rpx;
+  color: #27ae60;
+  background-color: #e8f5e9;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  display: inline-block;
+}
+
+.expiry-label.soon {
+  color: #e67e22;
+  background-color: #fef3e2;
+}
+
+.expiry-label.urgent {
+  color: #e74c3c;
+  background-color: #fdecea;
+}
+
+.cart-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16rpx;
+}
+
+.delete-btn {
+  padding: 10rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #666;
+  margin-top: 30rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 16rpx;
+  margin-bottom: 40rpx;
+}
+
+.go-shop-btn {
+  width: 300rpx !important;
+  height: 80rpx !important;
+  font-size: 30rpx !important;
+}
+
+/* 底部结算栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 110rpx;
+  background-color: #fff;
+  display: flex !important;
+  align-items: center;
+  padding: 0 30rpx;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+  z-index: 100;
+  visibility: visible !important;
+}
+
+.select-all-wrap {
+  display: flex;
+  align-items: center;
+  margin-right: 20rpx;
+}
+
+.select-all-text {
+  margin-left: 10rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.total-info {
+  flex: 1;
+  text-align: right;
+  margin-right: 20rpx;
+}
+
+.total-price {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.total-price .price {
+  color: #e67e22;
+  font-weight: bold;
+  font-size: 34rpx;
+}
+
+.total-count {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.settle-btn {
+  width: 180rpx !important;
+  min-width: 180rpx !important;
+  height: 72rpx !important;
+  font-size: 28rpx !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 支付弹窗 */
+.pay-popup {
+  padding: 30rpx;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pay-header {
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+/* 食品列表 */
+.pay-products {
+  max-height: 300rpx;
+  margin-bottom: 20rpx;
+}
+
+.pay-product-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.pay-product-img {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 8rpx;
+  background-color: #f5f5f5;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.pay-product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pay-product-name {
+  font-size: 26rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pay-product-price {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.pay-product-sku {
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 4rpx;
+}
+
+.pay-product-expiry {
+  margin-bottom: 4rpx;
+}
+
+.pay-product-total {
+  font-size: 28rpx;
+  color: #e67e22;
+  font-weight: 600;
+}
+
+/* 地址选择 */
+.pay-address {
+  display: flex;
+  align-items: center;
+  background-color: #f9f9f9;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.pay-address-label {
+  font-size: 26rpx;
+  color: #333;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.pay-address-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.pay-address-info {
+  margin-bottom: 8rpx;
+}
+
+.pay-address-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-right: 16rpx;
+}
+
+.pay-address-phone {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.pay-address-detail {
+  font-size: 24rpx;
+  color: #999;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pay-address-empty {
+  flex: 1;
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 订单备注 */
+.pay-remark {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  margin-bottom: 20rpx;
+}
+
+.pay-remark-label {
+  font-size: 26rpx;
+  color: #333;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.pay-remark-input {
+  flex: 1;
+  font-size: 26rpx;
+}
+
+/* 支付方式 */
+.pay-method {
+  margin-bottom: 20rpx;
+}
+
+.pay-method-label {
+  font-size: 26rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.pay-method-list {
+  display: flex;
+  gap: 20rpx;
+}
+
+.pay-method-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 20rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.pay-method-item.active {
+  border-color: #27ae60;
+  color: #27ae60;
+  background-color: rgba(39, 174, 96, 0.05);
+}
+
+/* 金额合计 */
+.pay-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.pay-total-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.pay-total-price {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #e67e22;
+}
+
+.shipping-fee {
+  font-size: 28rpx !important;
+  color: #999 !important;
+  font-weight: normal !important;
+}
+
+/* 底部支付栏 */
+.pay-footer {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.pay-footer .cancel-btn {
+  flex: 1;
+  height: 80rpx !important;
+  font-size: 28rpx !important;
+  background-color: #fff !important;
+  color: #666 !important;
+  border: 2rpx solid #dcdee0 !important;
+}
+
+.pay-footer .pay-btn {
+  flex: 2;
+  height: 80rpx !important;
+  font-size: 28rpx !important;
+}
+
+/* 真正支付弹窗 */
+.pay-dialog {
+  padding: 30rpx;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+}
+
+.pay-dialog-header {
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 30rpx;
+  color: #323233;
+}
+
+.pay-dialog-content {
+  margin-bottom: 30rpx;
+}
+
+.pay-dialog-content .pay-method-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border: 2rpx solid #ebedf0;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+  font-size: 28rpx;
+  color: #323233;
+  position: relative;
+}
+
+.pay-dialog-content .pay-method-item text {
+  margin-left: 20rpx;
+}
+
+.pay-method-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 20rpx;
+}
+
+.balance-tip {
+  font-size: 22rpx;
+  color: #ff9800;
+  margin-top: 4rpx;
+}
+
+.alipay-icon {
+  width: 48rpx;
+  height: 48rpx;
+  background: #1677ff;
+  color: #fff;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.pay-dialog-content .pay-method-item.active {
+  border-color: #07c160;
+  background-color: rgba(12, 200, 96, 0.05);
+}
+
+.pay-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #ebedf0;
+}
+
+.pay-dialog-total {
+  font-size: 28rpx;
+  color: #646566;
+}
+
+.total-main {
+  display: flex;
+  align-items: center;
+}
+
+.shipping-info {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.pay-dialog-price {
+  color: #ee6666;
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-left: 8rpx;
+}
+
+.pay-dialog-btn {
+  width: 240rpx !important;
+  height: 80rpx !important;
+  font-size: 28rpx !important;
+}
+
+/* 支付密码输入弹窗 */
+.password-dialog {
+  padding: 30rpx;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+}
+
+.password-dialog-header {
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 40rpx;
+  color: #323233;
+}
+
+.password-dialog-content {
+  margin-bottom: 40rpx;
+}
+
+.password-input {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 24rpx;
+  font-size: 32rpx;
+  border: 2rpx solid #ebedf0;
+  border-radius: 12rpx;
+  box-sizing: border-box;
+}
+
+.password-dialog-footer {
+  display: flex;
+  gap: 24rpx;
+}
+
+.password-dialog-btn-cancel {
+  flex: 1 !important;
+  height: 80rpx !important;
+  font-size: 28rpx !important;
+  background-color: #fff !important;
+  color: #666 !important;
+  border: 2rpx solid #dcdee0 !important;
+}
+
+.password-dialog-footer .password-dialog-btn {
+  flex: 1 !important;
+  height: 80rpx !important;
+  font-size: 28rpx !important;
+}

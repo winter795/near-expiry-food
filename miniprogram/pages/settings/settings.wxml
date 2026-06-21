@@ -1,0 +1,22 @@
+<!--pages/settings/settings.wxml-->
+<view class="container">
+  <view class="menu-list">
+    <view class="menu-item" bindtap="showAboutPopup">
+      <text>关于我们</text>
+      <van-icon name="arrow" size="32rpx" color="#999" />
+    </view>
+  </view>
+
+  <view class="logout-btn">
+    <van-button type="default" round block bindtap="logout">退出登录</van-button>
+  </view>
+
+  <van-popup show="{{showAbout}}" position="bottom" round bind:close="closeAboutPopup">
+    <view class="about-popup">
+      <view class="about-title">临食购</view>
+      <view class="about-version">Version 1.0.0</view>
+      <view class="about-desc">专注临期食品折扣平台，为您提供优质低价的临期食品购物体验。</view>
+      <van-button type="primary" round block bindtap="closeAboutPopup">我知道了</van-button>
+    </view>
+  </van-popup>
+</view>

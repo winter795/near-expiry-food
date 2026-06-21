@@ -1,0 +1,297 @@
+<!--pages/order-detail/order-detail.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <van-loading size="40rpx" color="#27ae60" />
+    <text>加载中...</text>
+  </view>
+
+  <!-- 订单详情内容 -->
+  <block wx:else>
+    <!-- 订单状态 -->
+    <view class="order-status-card">
+      <view class="status-tag {{order.status}}">
+        {{utils.getOrderStatusText(order.status)}}
+      </view>
+      <view class="order-no" bindtap="copyOrderNo">
+        订单号：{{order.orderNo}}
+        <text class="copy-icon">复制</text>
+      </view>
+    </view>
+
+    <!-- 时间线 -->
+    <view class="timeline-section">
+      <view class="section-title">订单追踪</view>
+
+      <!-- 正常/取消订单时间线 -->
+      <view class="timeline" wx:if="{{order.timelineType === 'normal' || order.timelineType === 'cancelled'}}">
+        <view class="timeline-item {{item.completed ? 'completed' : ''}} {{item.isLast ? 'last' : ''}}"
+              wx:for="{{timeline}}" wx:key="status">
+          <view class="timeline-dot">
+            <view class="dot-inner"></view>
+          </view>
+          <view class="timeline-content">
+            <view class="timeline-desc">{{item.desc}}</view>
+            <view class="timeline-time">{{item.formattedTime}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 退款/退货订单时间线 -->
+      <view class="timeline timeline-refund" wx:if="{{order.timelineType === 'refund'}}">
+        <!-- 普通步骤 -->
+        <block wx:for="{{timeline}}" wx:key="status">
+          <view wx:if="{{item.type === 'normal'}}" class="timeline-item {{item.completed ? 'completed' : ''}} {{item.isLastNormal ? 'last' : ''}}">
+            <view class="timeline-dot">
+              <view class="dot-inner"></view>
+            </view>
+            <view class="timeline-content">
+              <view class="timeline-desc">{{item.desc}}</view>
+              <view class="timeline-time">{{item.formattedTime}}</view>
+            </view>
+          </view>
+        </block>
+
+        <!-- 售后分隔线 -->
+        <view class="timeline-divider">
+          <view class="divider-line"></view>
+          <view class="divider-text">售后服务</view>
+          <view class="divider-line"></view>
+        </view>
+
+        <!-- 售后步骤 -->
+        <view class="timeline-item refund-item {{item.completed ? 'completed' : ''}} {{item.isLastRefund ? 'last' : ''}}"
+              wx:for="{{timeline}}" wx:key="status"
+              wx:if="{{item.type === 'refund'}}">
+          <view class="timeline-dot refund-dot">
+            <view class="dot-inner"></view>
+          </view>
+          <view class="timeline-content">
+            <view class="timeline-desc">
+              {{item.desc}}
+              <text wx:if="{{item.shippingNo}}" class="shipping-no">{{item.shippingCompany || ''}} 单号：{{item.shippingNo}}</text>
+            </view>
+            <view class="timeline-time">{{item.formattedTime}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 物流信息 -->
+    <view class="info-section" wx:if="{{order.shippingNo}}">
+      <view class="section-title">物流信息</view>
+      <view class="logistics-card" bindtap="viewLogistics">
+        <view class="logistics-icon">
+          <van-icon name="logistics" size="40rpx" color="#666" />
+        </view>
+        <view class="logistics-info">
+          <view class="logistics-company" wx:if="{{order.expressCompany}}">{{order.expressCompany}}</view>
+          <view class="logistics-no">{{order.shippingNo}}</view>
+          <view class="logistics-tip">点击查看物流详情</view>
+        </view>
+        <van-icon name="arrow" size="32rpx" color="#999" />
+      </view>
+    </view>
+
+    <!-- 食品列表 -->
+    <view class="info-section">
+      <view class="section-title">食品信息</view>
+      <view class="goods-list">
+        <view class="goods-item" wx:for="{{items}}" wx:key="id" bindtap="goToProductDetail" data-id="{{item.productId}}">
+          <image class="goods-img" src="{{item.image ? (cdnBaseUrl + item.image) : '/assets/icons/product.png'}}" mode="aspectFill" />
+          <view class="goods-info">
+            <view class="goods-name">{{item.productName}}</view>
+            <view class="goods-spec" wx:if="{{item.spec || item.manufacturer}}">
+              <text wx:if="{{item.spec}}">{{item.spec}}</text>
+              <text wx:if="{{item.manufacturer}}"> | {{item.manufacturer}}</text>
+            </view>
+            <view class="goods-expiry" wx:if="{{item.remainingDays !== undefined}}">
+              <text class="expiry-tag">剩余 {{item.remainingDays}} 天</text>
+            </view>
+          </view>
+          <view class="goods-right">
+            <view class="goods-price">¥{{item.price}}</view>
+            <view class="goods-quantity">x{{item.quantity}}</view>
+          </view>
+        </view>
+        <view class="goods-footer">
+          <text class="goods-footer-label">合计金额</text>
+          <text class="goods-footer-value">¥{{order.totalAmount}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 商家信息 -->
+    <view class="info-section" wx:if="{{order.merchantName}}">
+      <view class="section-title">商家信息</view>
+      <view class="merchant-card">
+        <view class="merchant-header">
+          <image class="merchant-logo" src="{{order.merchantLogo ? (cdnBaseUrl + order.merchantLogo) : '/assets/icons/logo.png'}}" mode="aspectFill" />
+          <view class="merchant-info">
+            <view class="merchant-name">{{order.merchantName}}</view>
+            <view class="merchant-status">营业中</view>
+          </view>
+        </view>
+        <view class="merchant-detail">
+          <view class="detail-row" wx:if="{{order.merchantPhone}}">
+            <text class="detail-label">联系电话</text>
+            <text class="detail-value">{{order.merchantPhone}}</text>
+          </view>
+          <view class="detail-row" wx:if="{{order.merchantAddress}}">
+            <text class="detail-label">店铺地址</text>
+            <text class="detail-value">{{order.merchantAddress}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 收货信息 -->
+    <view class="info-section">
+      <view class="section-title">收货信息</view>
+      <view class="address-card">
+        <view class="address-row">
+          <text class="label">收货人</text>
+          <text class="value">{{order.contactName || '用户'}}</text>
+        </view>
+        <view class="address-row">
+          <text class="label">联系电话</text>
+          <text class="value">{{order.contactPhone}}</text>
+        </view>
+        <view class="address-row">
+          <text class="label">收货地址</text>
+          <text class="value">{{order.shippingAddress}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 售后详情 -->
+    <view class="info-section" wx:if="{{order.refundStatus}}">
+      <view class="section-title">售后详情</view>
+      <view class="after-sale-card">
+        <!-- 仅退款 -->
+        <view wx:if="{{order.refundType === 'refund'}}" class="after-sale-type">
+          <view class="type-badge refund-badge">
+            <van-icon name="close-circle" size="28rpx" />
+            仅退款
+          </view>
+          <text class="status-label {{order.refundStatus}}">{{utils.getRefundStatusText(order.refundStatus, 'refund')}}</text>
+        </view>
+        <!-- 退货退款 -->
+        <view wx:if="{{order.refundType === 'return'}}" class="after-sale-type">
+          <view class="type-badge return-badge">
+            退货退款
+          </view>
+          <text class="status-label {{order.refundStatus}}">{{utils.getRefundStatusText(order.refundStatus, 'return')}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 订单金额 -->
+    <view class="info-section">
+      <view class="section-title">订单金额</view>
+      <view class="amount-card">
+        <view class="amount-row" wx:if="{{order.paymentMethod}}">
+          <text class="label">支付方式</text>
+          <text class="value">{{order.paymentMethod === 'wechat' ? '微信支付' : order.paymentMethod === 'alipay' ? '支付宝' : order.paymentMethod === 'balance' ? '余额支付' : order.paymentMethod}}</text>
+        </view>
+        <view class="amount-row total">
+          <text class="label">实付金额</text>
+          <text class="value">¥{{order.totalAmount}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="bottom-bar" wx:if="{{order.status === 'shipped'}}">
+      <van-button round type="default" size="small" bindtap="viewLogistics">查看物流</van-button>
+      <van-button round type="primary" size="small" bindtap="confirmReceive">确认收货</van-button>
+    </view>
+
+
+  </block>
+</view>
+
+<!-- 填写物流弹窗 -->
+<van-popup show="{{showReturnPopup}}" position="bottom" round bind:close="closeReturnPopup">
+  <view class="return-popup">
+    <view class="popup-header">填写物流信息</view>
+
+    <!-- 商家退货收货信息 -->
+    <view class="return-address-info" wx:if="{{order.returnAddress}}">
+      <view class="return-address-title">
+        <van-icon name="location-o" size="32rpx" color="#27ae60" />
+        <text>商家退货收货地址</text>
+      </view>
+      <view class="return-address-detail">
+        <view class="return-contact">{{order.returnName}} {{order.returnPhone}}</view>
+        <view class="return-address">{{order.returnAddress}}</view>
+      </view>
+    </view>
+
+    <view class="popup-content">
+      <view class="logistics-company-picker">
+        <view class="picker-label">物流公司</view>
+        <picker mode="selector" range="{{logisticsCompanies}}" range-key="name" bindchange="onCompanyChange">
+          <view class="picker-value {{returnLogistics.companyIndex === '' || returnLogistics.companyIndex === null ? 'placeholder' : ''}}">
+            {{returnLogistics.companyIndex !== '' && returnLogistics.companyIndex !== null ? logisticsCompanies[returnLogistics.companyIndex].name : '请选择物流公司'}}
+          </view>
+        </picker>
+      </view>
+      <van-field label="快递单号" placeholder="请输入快递单号" value="{{returnLogistics.trackingNo}}" bind:change="onTrackingNoInput" />
+    </view>
+    <view class="popup-footer">
+      <van-button round block type="default" bind:click="closeReturnPopup">取消</van-button>
+      <van-button round block type="primary" bind:click="submitReturn">确定</van-button>
+    </view>
+  </view>
+</van-popup>
+
+<wxs module="utils">
+function getOrderStatusText(status) {
+  var map = {
+    'pending_payment': '待付款',
+    'pending_shipment': '待发货',
+    'shipped': '已发货',
+    'pending_receipt': '待收货',
+    'completed': '已完成',
+    'cancelled': '已取消',
+    'refunding': '退款中',
+    'refunded': '已退款',
+    'returning': '退货中'
+  }
+  return map[status] || status
+}
+
+function getRefundStatusText(status, refundType) {
+  var refundOnlyMap = {
+    'pending': '待商家审核',
+    'approved': '待退款',
+    'success': '退款成功',
+    'completed': '退款完成',
+    'refunded': '已退款',
+    'rejected': '已拒绝'
+  }
+  var returnMap = {
+    'pending': '待商家审核',
+    'approved': '待退货',
+    'returning': '退货中',
+    'success': '退货成功',
+    'completed': '退款完成',
+    'refunded': '已退款',
+    'rejected': '已拒绝'
+  }
+  var map = refundType === 'refund' ? refundOnlyMap : returnMap
+  return map[status] || status
+}
+
+function formatPrice(value) {
+  if (value === null || value === undefined) return '0.00'
+  return Number(value).toFixed(2)
+}
+
+module.exports = {
+  getOrderStatusText: getOrderStatusText,
+  getRefundStatusText: getRefundStatusText,
+  formatPrice: formatPrice
+}
+</wxs>

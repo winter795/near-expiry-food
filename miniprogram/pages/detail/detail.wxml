@@ -1,0 +1,301 @@
+<!--pages/detail/detail.wxml-->
+<view class="container">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <van-loading size="30px" color="#27ae60" />
+  </view>
+
+  <view wx:elif="{{product}}" class="product-detail">
+    <!-- 使用食品图片数组的第一张，如果没有则使用默认图 -->
+    <image class="product-image" src="{{(product.images && product.images[0].imageUrl) ? (cdnBaseUrl + product.images[0].imageUrl) : (product.imageUrl || product.image || '/assets/icons/product.png')}}" mode="aspectFill" lazy-load="{{true}}"></image>
+
+    <view class="product-info">
+      <view class="shop-name" wx:if="{{product.shopName}}" bindtap="goToShopDetail">
+        <van-icon name="shop-o" size="28rpx" />
+        <text>{{product.shopName}}</text>
+      </view>
+      <view class="product-name">
+{{product.name}}
+      </view>
+      <view class="product-desc">{{product.description}}</view>
+
+      <view class="price-row">
+        <text class="current-price">¥{{currentSkuPrice || product.currentPrice || product.price}}</text>
+        <text class="original-price" wx:if="{{product.originalPrice}}">¥{{product.originalPrice}}</text>
+      </view>
+
+      <view class="product-meta">
+        <text class="meta-item" wx:if="{{product.manufactureDate}}">生产日期: {{product.manufactureDate}}</text>
+        <text class="meta-item" wx:if="{{product.expiryDate}}">过期日期: {{product.expiryDate}}</text>
+        <text class="meta-item" wx:if="{{product.remainingShipDays}}">剩余可购买日期: {{product.remainingShipDays}}天</text>
+        <text class="meta-item" wx:if="{{product.manufacturer}}">厂家: {{product.manufacturer}}</text>
+      </view>
+      <!-- 保质期进度条 -->
+      <view class="shelf-life-bar" wx:if="{{product.shelfLife && product.remainingDays !== undefined}}">
+        <view class="shelf-life-progress">
+          <view class="progress-used" style="width: {{shelfLifeUsedPercent}}%"></view>
+        </view>
+        <text class="shelf-life-text">保质期{{product.shelfLife}}天，已用{{shelfLifeUsedPercent}}%</text>
+      </view>
+    </view>
+
+    <!-- 食品详情 -->
+    <view class="detail-section" wx:if="{{product.detail}}">
+      <view class="section-title">食品详情</view>
+      <view class="detail-content">{{product.detail}}</view>
+    </view>
+
+
+
+    <view class="bottom-bar">
+      <view class="bottom-main">
+        <view class="left-actions">
+          <view class="icon-btn" bindtap="goToCustomerService">
+            <van-icon name="chat-o" size="40rpx" color="#666" />
+            <text>联系客服</text>
+          </view>
+        </view>
+        <view class="action-btns">
+          <van-button type="default" round bindtap="addToCart">加入购物车</van-button>
+          <van-button type="primary" round bindtap="goToCart">立即购买</van-button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <text>食品不存在</text>
+  </view>
+
+
+</view>
+
+<!-- 确认订单弹窗 -->
+<van-popup show="{{ showConfirmPopup }}" position="bottom" round closeable bind:close="closeConfirmPopup">
+  <view class="confirm-container" catchtap="onConfirmContainerTap">
+    <!-- 头部 -->
+    <view class="confirm-header">
+      <text class="confirm-title">确认订单</text>
+    </view>
+
+    <!-- 地址卡片 -->
+    <view class="address-card" bindtap="selectConfirmAddress">
+      <view class="address-icon-wrap">
+        <van-icon name="location-o" size="44rpx" color="#D9B382" />
+      </view>
+      <view class="address-content" wx:if="{{confirmAddress}}">
+        <view class="address-user-row">
+          <text class="address-name">{{confirmAddress.receiverName}}</text>
+          <text class="address-phone">{{confirmAddress.phone}}</text>
+        </view>
+        <view class="address-detail">{{confirmDisplayAddress || confirmAddress.province + confirmAddress.city + confirmAddress.district + confirmAddress.address}}</view>
+      </view>
+      <view class="address-empty" wx:else>
+        <text>请点击选择收货地址</text>
+      </view>
+      <van-icon name="arrow" name="arrow" size="32rpx" color="#999" class="address-arrow" />
+    </view>
+
+    <!-- 食品信息卡片 -->
+    <view class="product-card">
+      <image class="product-thumb" src="{{(product.images && product.images[0].imageUrl) ? (cdnBaseUrl + product.images[0].imageUrl) : (product.imageUrl || product.image || '/assets/icons/product.png')}}" mode="aspectFill"></image>
+      <view class="product-info-wrap">
+        <view class="product-title-row">
+          <text class="product-title-name">{{product.name}}</text>
+          <text class="product-price">¥{{currentTotalPrice}}</text>
+        </view>
+        <view class="product-spec-text">{{selectedSpec}}{{selectedSpecUnit ? '/' + selectedSpecUnit : ''}}{{selectedSpec && selectedManufacturer ? ' · ' : ''}}{{selectedManufacturer}}</view>
+        <view class="product-qty-row">
+          <text class="qty-label">购买数量</text>
+          <view class="qty-control">
+            <view class="qty-btn" catchtap="decreaseQuantity">−</view>
+            <text class="qty-num">{{quantity}}</text>
+            <view class="qty-btn" catchtap="increaseQuantity">+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 规格选择列表 -->
+    <view class="spec-section" wx:if="{{skuCombinations.length > 0}}">
+      <view class="spec-header">
+        <text class="spec-title">选择规格</text>
+        <text class="spec-count">共{{skuCombinations.length}}种</text>
+      </view>
+      <view class="spec-list">
+        <view
+          class="spec-item {{selectedSkuIndex === index ? 'active' : ''}}"
+          wx:for="{{skuCombinations}}"
+          wx:key="index"
+          catchtap="selectSkuItem"
+          data-index="{{index}}"
+        >
+          <view class="spec-item-left">
+            <view class="spec-check-wrap">
+              <view class="spec-check {{selectedSkuIndex === index ? 'checked' : ''}}"></view>
+            </view>
+            <view class="spec-info">
+              <text class="spec-name">{{item.spec}}{{item.specUnit ? '/' + item.specUnit : ''}}</text>
+              <text class="spec-mfr" wx:if="{{item.manufacturer}}">{{item.manufacturer}}</text>
+            </view>
+          </view>
+          <view class="spec-item-right">
+            <text class="spec-item-price">¥{{item.price}}</text>
+            <text class="spec-stock" wx:if="{{item.stock !== null && item.stock !== undefined}}">剩{{item.stock}}件</text>
+            <view class="spec-tip-trigger" catchtap="showSpecTip" data-index="{{index}}">
+              <text class="spec-tip-text">点击查看日期详情</text>
+              <text class="spec-tip-icon">i</text>
+            </view>
+          </view>
+          <!-- 规格详情提示 - 显示在下方 -->
+          <view class="spec-tip-popup {{specTipIndex === index ? 'show' : ''}}" wx:if="{{specTipIndex === index}}">
+            <view class="spec-tip-content">
+              <text class="spec-tip-row" wx:if="{{item.factoryManufacturer}}">厂家：{{item.factoryManufacturer}}</text>
+              <text class="spec-tip-row">生产日期：{{item.productionDate}}</text>
+              <text class="spec-tip-row">到期日期：{{item.expiryDate}}</text>
+              <text class="spec-tip-row" wx:if="{{item.remainingDays !== null}}">剩余 {{item.remainingDays}} 天</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="remark-wrap">
+      <text class="remark-title">订单备注</text>
+      <textarea
+        class="remark-input"
+        placeholder="选填，可输入备注信息"
+        value="{{confirmRemark}}"
+        bindinput="onConfirmRemarkInput"
+        maxlength="100"
+      ></textarea>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="bottom-placeholder"></view>
+  </view>
+</van-popup>
+
+<!-- 底部提交栏 -->
+<view class="submit-bar {{showConfirmPopup ? 'show' : ''}}">
+  <view class="submit-bar-inner">
+    <view class="submit-total">
+      <text class="total-label">实付款</text>
+      <text class="total-price">¥{{currentTotalPrice}}</text>
+    </view>
+    <view class="submit-btn-wrap" bindtap="confirmOrder">
+      <text class="submit-btn-text">提交订单</text>
+    </view>
+  </view>
+</view>
+
+<!-- 支付弹窗 -->
+<van-popup show="{{ showPayDialog }}" position="bottom" round closeable bind:close="closePayDialog">
+  <view class="pay-dialog">
+    <view class="pay-dialog-header">请选择支付方式</view>
+    <view class="pay-dialog-content">
+      <view class="pay-method-item {{confirmPayMethod === 'balance' ? 'active' : ''}}" bindtap="selectConfirmPayMethod" data-method="balance">
+        <van-icon name="balance-pay" size="48rpx" color="#ff9800" />
+        <view class="pay-method-text">
+          <text>余额支付</text>
+          <text class="balance-tip">当前余额：¥{{userBalance}}</text>
+        </view>
+        <van-icon name="success" size="40rpx" color="#07c160" wx:if="{{confirmPayMethod === 'balance'}}" />
+      </view>
+      <view class="pay-method-item {{confirmPayMethod === 'wechat' ? 'active' : ''}}" bindtap="selectConfirmPayMethod" data-method="wechat">
+        <van-icon name="wechat-pay" size="48rpx" color="#07c160" />
+        <text>微信支付</text>
+        <van-icon name="success" size="40rpx" color="#07c160" wx:if="{{confirmPayMethod === 'wechat'}}" />
+      </view>
+      <view class="pay-method-item {{confirmPayMethod === 'alipay' ? 'active' : ''}}" bindtap="selectConfirmPayMethod" data-method="alipay">
+        <van-icon name="alipay" size="48rpx" color="#1677ff" />
+        <text>支付宝</text>
+        <van-icon name="success" size="40rpx" color="#07c160" wx:if="{{confirmPayMethod === 'alipay'}}" />
+      </view>
+    </view>
+    <view class="pay-dialog-footer">
+      <view class="pay-dialog-total">
+        <text>需支付：</text>
+        <text class="pay-dialog-price">¥{{currentTotalPrice}}</text>
+      </view>
+      <van-button round type="primary" bindtap="confirmPayDialog">确认支付</van-button>
+    </view>
+  </view>
+</van-popup>
+
+<!-- 支付密码输入弹窗 -->
+<van-popup show="{{ showPasswordDialog }}" position="bottom" round closeable bind:close="closePasswordDialog">
+  <view class="password-dialog">
+    <view class="password-dialog-header">请输入支付密码</view>
+    <view class="password-dialog-content">
+      <input class="password-input" type="number" maxlength="6" password="{{true}}" placeholder="请输入6位支付密码" value="{{paymentPassword}}" bindinput="onPasswordInput" />
+    </view>
+    <view class="password-dialog-footer">
+      <van-button round type="default" bindtap="closePasswordDialog">取消</van-button>
+      <van-button round type="primary" bindtap="confirmPaymentPassword">确认</van-button>
+    </view>
+  </view>
+</van-popup>
+
+<!-- 加入购物车 规格选择弹窗 -->
+<van-popup show="{{showAddCartPopup}}" position="bottom" round closeable bind:close="closeAddCartPopup">
+  <view class="add-cart-popup" wx:if="{{product}}">
+    <!-- 食品信息头部 -->
+    <view class="add-cart-header">
+      <image class="add-cart-product-img" src="{{(product.images && product.images[0].imageUrl) ? (cdnBaseUrl + product.images[0].imageUrl) : (product.imageUrl || product.image || '/assets/icons/product.png')}}" mode="aspectFill" />
+      <view class="add-cart-product-info">
+        <view class="add-cart-product-name">{{product.name}}</view>
+        <view class="add-cart-header-row">
+          <text class="add-cart-header-price">¥{{currentSkuPrice || product.currentPrice || product.price}}</text>
+          <text class="add-cart-header-stock" wx:if="{{currentSkuStock > 0}}">库存 {{currentSkuStock}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 规格组合选择 -->
+    <view class="add-cart-sku-section" wx:if="{{skuCombinations.length > 0}}">
+      <view class="add-cart-section-title">选择规格</view>
+      <view class="add-cart-sku-list">
+        <view
+          class="add-cart-sku-item {{selectedSkuIndex === index ? 'active' : ''}}"
+          wx:for="{{skuCombinations}}"
+          wx:key="index"
+          catchtap="selectSkuItem"
+          data-index="{{index}}"
+        >
+          <view class="add-cart-sku-left">
+            <view class="add-cart-sku-check {{selectedSkuIndex === index ? 'checked' : ''}}"></view>
+            <view class="add-cart-sku-info">
+              <text class="add-cart-sku-name">{{item.spec}}{{item.specUnit ? '/' + item.specUnit : ''}}<text wx:if="{{item.manufacturer}}" class="add-cart-sku-mfr"> · {{item.manufacturer}}</text></text>
+              <view class="add-cart-sku-meta">
+                <text class="add-cart-sku-date" wx:if="{{item.factoryManufacturer}}">{{item.factoryManufacturer}}</text>
+                <text class="add-cart-sku-date" wx:if="{{item.expiryDate}}">到期 {{item.expiryDate}}</text>
+                <text class="add-cart-sku-days {{item.remainingDays !== null && item.remainingDays <= 7 ? 'urgent' : item.remainingDays !== null && item.remainingDays <= 30 ? 'soon' : ''}}" wx:if="{{item.remainingDays !== null && item.remainingDays !== undefined}}">剩余{{item.remainingDays}}天</text>
+              </view>
+            </view>
+          </view>
+          <view class="add-cart-sku-right">
+            <text class="add-cart-sku-price">¥{{item.price}}</text>
+            <text class="add-cart-sku-stock" wx:if="{{item.stock !== null && item.stock !== undefined}}">剩{{item.stock}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作区 -->
+    <view class="add-cart-bottom-bar">
+      <view class="add-cart-qty-row">
+        <text class="add-cart-qty-label">数量</text>
+        <van-stepper value="{{addCartQuantity}}" min="1" max="{{currentSkuStock > 0 ? currentSkuStock : 999}}" bind:change="onAddCartQuantityChange" integer />
+      </view>
+      <view class="add-cart-total-row">
+        <text class="add-cart-total-label">价格合计</text>
+        <text class="add-cart-total-price">¥{{addCartTotalPrice}}</text>
+      </view>
+      <view class="add-cart-btn-wrap">
+        <van-button type="primary" round block bind:click="confirmAddToCart">加入购物车</van-button>
+      </view>
+    </view>
+  </view>
+</van-popup>
+

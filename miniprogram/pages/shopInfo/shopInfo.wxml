@@ -1,0 +1,113 @@
+<!--pages/shopInfo/shopInfo.wxml-->
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <van-loading size="30px" color="#27ae60" />
+  </view>
+
+  <!-- 店铺详细信息 -->
+  <view wx:elif="{{merchant}}" class="shop-info-content">
+
+    <!-- 店铺Logo -->
+    <view class="info-card logo-card">
+      <view class="logo-wrap">
+        <image wx:if="{{merchant.shopLogo}}" src="{{cdnBaseUrl + merchant.shopLogo}}" mode="aspectFill" class="logo-img" />
+        <van-icon wx:else name="shop-o" size="60px" color="#ccc" />
+      </view>
+      <view class="shop-name-row">
+        <text class="shop-name">{{merchant.shopName}}</text>
+        <text class="shop-badge" wx:if="{{merchant.approvalStatus === 'approved'}}">临期优选</text>
+      </view>
+      <view class="approval-status">
+        <text class="status-text {{merchant.approvalStatus}}">
+          {{merchant.approvalStatus === 'approved' ? '已认证' : merchant.approvalStatus === 'pending' ? '认证中' : '未认证'}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="info-section">
+      <view class="section-title">基本信息</view>
+      <view class="info-list">
+        <view class="info-item" wx:if="{{merchant.description}}">
+          <text class="info-label">店铺简介</text>
+          <text class="info-value">{{merchant.description}}</text>
+        </view>
+        <view class="info-item" wx:if="{{merchant.phone}}">
+          <text class="info-label">联系电话</text>
+          <text class="info-value">{{merchant.phone}}</text>
+        </view>
+        <view class="info-item" wx:if="{{merchant.email}}">
+          <text class="info-label">电子邮箱</text>
+          <text class="info-value">{{merchant.email}}</text>
+        </view>
+        <view class="info-item" wx:if="{{merchant.address}}">
+          <text class="info-label">店铺地址</text>
+          <text class="info-value">{{merchant.address}}</text>
+        </view>
+        <view class="info-item" wx:if="{{merchant.businessHours}}">
+          <text class="info-label">营业时间</text>
+          <text class="info-value">{{merchant.businessHours}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 证照信息 -->
+    <view class="info-section" wx:if="{{merchant.licenseImage || merchant.foodPermitImage || merchant.legalName}}">
+      <view class="section-title">证照信息</view>
+      <view class="info-list">
+        <view class="info-item" wx:if="{{merchant.legalName}}">
+          <text class="info-label">法人姓名</text>
+          <text class="info-value">{{merchant.legalName}}</text>
+        </view>
+      </view>
+
+      <!-- 营业执照图片 -->
+      <view class="image-section" wx:if="{{merchant.licenseImage}}">
+        <text class="image-label">营业执照</text>
+        <image
+          class="license-img"
+          src="{{cdnBaseUrl + merchant.licenseImage}}"
+          mode="widthFix"
+          bindtap="previewImage"
+          data-src="{{cdnBaseUrl + merchant.licenseImage}}"
+        />
+      </view>
+
+      <!-- 食品许可证图片 -->
+      <view class="image-section" wx:if="{{merchant.foodPermitImage}}">
+        <text class="image-label">食品经营许可证</text>
+        <image
+          class="license-img"
+          src="{{cdnBaseUrl + merchant.foodPermitImage}}"
+          mode="widthFix"
+          bindtap="previewImage"
+          data-src="{{cdnBaseUrl + merchant.foodPermitImage}}"
+        />
+      </view>
+    </view>
+
+    <!-- 店铺公告 -->
+    <view class="info-section" wx:if="{{merchant.announcement}}">
+      <view class="section-title">店铺公告</view>
+      <view class="announcement-content">{{merchant.announcement}}</view>
+    </view>
+
+    <!-- 入驻时间 -->
+    <view class="info-section" wx:if="{{merchant.createdAt}}">
+      <view class="section-title">店铺信息</view>
+      <view class="info-list">
+        <view class="info-item">
+          <text class="info-label">入驻时间</text>
+          <text class="info-value">{{merchant.createdAt}}</text>
+        </view>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:else class="empty-state">
+    <van-empty description="店铺信息不存在" />
+  </view>
+</view>

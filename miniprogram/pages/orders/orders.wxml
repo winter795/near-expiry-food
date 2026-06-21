@@ -1,0 +1,298 @@
+<!--pages/orders/orders.wxml-->
+<view class="container">
+  <!-- 自定义状态 tabs -->
+  <view class="custom-tabs" style="display:flex;background:#fff;border-bottom:1rpx solid #eee;">
+    <view class="order-tab-item {{currentStatus === '' ? 'active' : ''}}" data-status="" bindtap="switchStatus">全部</view>
+    <view class="order-tab-item {{currentStatus === 'pending_payment' ? 'active' : ''}}" data-status="pending_payment" bindtap="switchStatus">待付款<text class="red-dot" wx:if="{{statusShowDot.pending_payment}}"></text></view>
+    <view class="order-tab-item {{currentStatus === 'pending_shipment' ? 'active' : ''}}" data-status="pending_shipment" bindtap="switchStatus">待发货<text class="red-dot" wx:if="{{statusShowDot.pending_shipment}}"></text></view>
+    <view class="order-tab-item {{currentStatus === 'shipped' ? 'active' : ''}}" data-status="shipped" bindtap="switchStatus">已发货<text class="red-dot" wx:if="{{statusShowDot.shipped}}"></text></view>
+    <view class="order-tab-item {{currentStatus === 'completed' ? 'active' : ''}}" data-status="completed" bindtap="switchStatus">已完成</view>
+    <view class="order-tab-item {{currentStatus === 'refund' ? 'active' : ''}}" data-status="refund" bindtap="switchStatus">退款/售后<text class="red-dot" wx:if="{{statusShowDot.refund}}"></text></view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <view class="order-card" wx:for="{{orders}}" wx:key="id" data-id="{{item.order.id}}" bindtap="goToOrderDetail">
+      <view class="order-header">
+        <text class="order-no">订单号: {{item.order.orderNo}}</text>
+        <van-tag type="{{getOrderStatus(item.order).type}}" round>
+          {{getOrderStatus(item.order).text}}
+        </van-tag>
+      </view>
+
+      <view class="order-items">
+        <view class="order-item" wx:for="{{item.items}}" wx:key="id" wx:for-item="orderItem" bindtap="goToProductDetail" data-id="{{orderItem.productId}}">
+          <image class="item-img" src="{{orderItem.image ? (cdnBaseUrl + orderItem.image) : '/assets/icons/product.png'}}" mode="aspectFill" lazy-load="{{true}}"></image>
+          <view class="item-info">
+            <view class="item-name">{{orderItem.productName}}</view>
+            <view class="item-spec">{{orderItem.spec || ''}}{{orderItem.manufacturer ? ' ' + orderItem.manufacturer : ''}} ×{{orderItem.quantity}}</view>
+          </view>
+          <view class="item-price">¥{{utils.mult(orderItem.price, orderItem.quantity)}}</view>
+        </view>
+      </view>
+
+      <view class="order-footer">
+        <view wx:if="{{item.order.refundStatus === 'completed' || item.order.refundStatus === 'success'}}" class="refund-success-tag">
+          <van-tag type="success" round>退货成功</van-tag>
+        </view>
+        <!-- 已拒绝状态标签 -->
+        <view wx:if="{{item.order.refundStatus === 'rejected'}}" class="refund-success-tag">
+          <van-tag type="danger" round>已拒绝</van-tag>
+        </view>
+        
+        <!-- 已取消订单显示标签 -->
+        <view wx:if="{{item.order.status === 'cancelled'}}" class="cancelled-tag">
+          <van-tag type="default" round>已取消</van-tag>
+        </view>
+        <view class="footer-row">
+          <view class="total-price">
+            合计: <text class="price">{{item.order.totalAmount}}</text>
+          </view>
+          <view class="order-actions">
+            <!-- 待商家审核退货（pending 状态） -->
+            <view wx:if="{{item.order.refundStatus === 'pending'}}" class="action-btns">
+              <text class="status-text">待商家同意</text>
+              <van-button size="small" round type="default" catchtap="cancelAfterSale" data-item="{{item}}">取消售后</van-button>
+            </view>
+            <!-- 待退货（退货退款且申请已通过，商家同意） -->
+            <view wx:if="{{item.order.refundStatus === 'approved' && item.order.refundType === 'return'}}" class="action-btns">
+              <van-button size="small" round type="primary" catchtap="showReturnDialog" data-item="{{item}}">寄回食品</van-button>
+            </view>
+            <!-- 退货中（已寄回待商家收货） -->
+            <view wx:if="{{item.order.refundStatus === 'returning'}}" class="action-btns">
+              <text class="status-text">商家已发出</text>
+            </view>
+            <!-- 已拒绝（退货） -->
+            <view wx:if="{{item.order.refundStatus === 'rejected'}}" class="action-btns">
+              <van-button size="small" round type="default" catchtap="deleteOrder" data-id="{{item.order.id}}">删除订单</van-button>
+            </view>
+            <!-- 待付款 -->
+            <view wx:if="{{item.order.status === 'pending_payment'}}" class="action-btns">
+              <van-button size="small" round type="default" catchtap="cancelOrder" data-id="{{item.order.id}}">取消订单</van-button>
+              <van-button size="small" round type="primary" catchtap="openPayDialog" data-item="{{item}}">立即付款</van-button>
+            </view>
+            <!-- 待发货 -->
+            <view wx:if="{{item.order.status === 'pending_shipment'}}" class="action-btns">
+              <van-button size="small" round type="default" catchtap="cancelOrder" data-id="{{item.order.id}}">取消订单</van-button>
+            </view>
+            <!-- 已发货 -->
+            <view wx:if="{{item.order.status === 'shipped'}}" class="action-btns">
+              <van-button size="small" round type="default" catchtap="viewOrderLogistics" data-item="{{item}}">查看物流</van-button>
+              <van-button size="small" round type="primary" catchtap="confirmReceive" data-item="{{item}}">确认收货</van-button>
+            </view>
+            <!-- 已完成 -->
+            <view wx:if="{{item.order.status === 'completed' && !item.order.refundStatus}}" class="action-btns">
+              <van-button size="small" round type="default" catchtap="showAfterSaleDialog" data-item="{{item}}">申请售后</van-button>
+            </view>
+            <!-- 已完成（有售后记录） -->
+            <view wx:if="{{item.order.status === 'completed' && item.order.refundStatus}}" class="action-btns">
+              <van-button size="small" round type="default" catchtap="deleteOrder" data-id="{{item.order.id}}">删除</van-button>
+            </view>
+            <!-- 已取消 -->
+            <view wx:if="{{item.order.status === 'cancelled'}}" class="action-btns">
+              <van-button size="small" round type="default" catchtap="deleteOrder" data-id="{{item.order.id}}">删除订单</van-button>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <van-empty wx:if="{{orders.length === 0 && !loading}}" description="暂无订单" />
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <van-loading size="20px" color="#27ae60" />
+    <text class="load-text">加载中...</text>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{loadingMore}}">
+    <van-loading size="16px" color="#27ae60" />
+    <text class="load-text">加载更多...</text>
+  </view>
+
+  <!-- 没有更多了 -->
+  <view class="no-more" wx:if="{{orders.length > 0 && !hasMore && !loadingMore}}">
+    <text>没有更多了</text>
+  </view>
+</view>
+
+<!-- 支付弹窗 -->
+<van-popup show="{{ showPayDialog }}" position="bottom" round closeable bind:close="closePayDialog">
+  <view class="pay-dialog">
+    <view class="pay-dialog-header">模拟支付</view>
+
+    <view class="pay-amount">
+      <text class="pay-amount-label">支付金额</text>
+      <text class="pay-amount-value">¥{{payOrderInfo.totalAmount}}</text>
+    </view>
+
+    <view class="pay-methods">
+      <view class="pay-method-title">选择支付方式</view>
+      <view class="pay-method-list">
+        <view class="pay-method-item {{payMethod === 'balance' ? 'active' : ''}}" bindtap="selectPayMethod" data-method="balance">
+          <van-icon name="balance-pay" size="40rpx" color="#ff9800" />
+          <view class="pay-method-text">
+            <text>余额支付</text>
+            <text class="balance-tip">当前余额：¥{{userBalance}}</text>
+          </view>
+        </view>
+        <view class="pay-method-item {{payMethod === 'alipay' ? 'active' : ''}}" bindtap="selectPayMethod" data-method="alipay">
+          <van-icon name="alipay" size="40rpx" color="#1677ff" />
+          <text>支付宝</text>
+        </view>
+        <view class="pay-method-item {{payMethod === 'wechat' ? 'active' : ''}}" bindtap="selectPayMethod" data-method="wechat">
+          <van-icon name="wechat-pay" size="40rpx" color="#07c160" />
+          <text>微信支付</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="pay-dialog-footer">
+      <van-button round block type="default" bind:click="closePayDialog">取消</van-button>
+      <van-button round block type="primary" loading="{{paying}}" bind:click="confirmPay">
+        确认支付
+      </van-button>
+    </view>
+  </view>
+</van-popup>
+
+<!-- 支付密码输入弹窗 -->
+<van-popup show="{{ showPasswordDialog }}" position="bottom" round closeable bind:close="closePasswordDialog">
+  <view class="password-dialog">
+    <view class="password-dialog-header">请输入支付密码</view>
+    <view class="password-dialog-content">
+      <input class="password-input" type="number" maxlength="6" password="{{true}}" placeholder="请输入6位支付密码" value="{{paymentPassword}}" bindinput="onPasswordInput" />
+    </view>
+    <view class="password-dialog-footer">
+      <van-button round block type="default" bind:click="closePasswordDialog">取消</van-button>
+      <van-button round block type="primary" loading="{{paying}}" bind:click="confirmPaymentPassword">确认</van-button>
+    </view>
+  </view>
+</van-popup>
+
+<!-- 支付成功弹窗 -->
+<van-popup show="{{ showPaySuccess }}" position="bottom" round closable="false">
+  <view class="pay-success-dialog">
+    <van-icon name="checked" size="100rpx" color="#27ae60" />
+    <view class="pay-success-title">支付成功</view>
+    <view class="pay-success-desc">您的订单已支付成功</view>
+    <van-button round block type="primary" bind:click="closePaySuccess">我知道了</van-button>
+  </view>
+</van-popup>
+
+<!-- 寄回食品弹窗 -->
+<van-popup show="{{ showReturnPopup }}" position="bottom" round bind:close="closeReturnPopup">
+  <view class="refund-form-popup">
+    <view class="popup-header">填写寄回物流信息</view>
+    <!-- 商家退货收货信息 -->
+    <view class="return-address-info" wx:if="{{currentOrder.returnAddress}}">
+      <view class="return-address-title">
+        <van-icon name="location-o" size="32rpx" color="#27ae60" />
+        <text>商家退货收货地址</text>
+      </view>
+      <view class="return-address-detail">
+        <view class="return-contact">{{currentOrder.returnName}} {{currentOrder.returnPhone}}</view>
+        <view class="return-address">{{currentOrder.returnAddress}}</view>
+      </view>
+    </view>
+    <view class="popup-content">
+      <view class="logistics-company-picker">
+        <view class="picker-label">物流公司</view>
+        <picker mode="selector" range="{{logisticsCompanies}}" range-key="name" bindchange="onCompanyChange">
+          <view class="picker-value {{returnLogistics.companyIndex === '' || returnLogistics.companyIndex === null || returnLogistics.companyIndex === undefined ? 'placeholder' : ''}}">
+            {{returnLogistics.companyIndex !== '' && returnLogistics.companyIndex !== null && returnLogistics.companyIndex !== undefined ? logisticsCompanies[returnLogistics.companyIndex].name : '请选择物流公司'}}
+          </view>
+        </picker>
+      </view>
+      <van-field label="快递单号" placeholder="请输入快递单号" value="{{returnLogistics.trackingNo}}" bind:change="onTrackingNoInput" />
+    </view>
+    <view class="popup-footer">
+      <van-button round block type="default" bind:click="closeReturnPopup">取消</van-button>
+      <van-button round block type="primary" bind:click="submitReturn">确认寄回</van-button>
+    </view>
+  </view>
+</van-popup>
+
+<van-toast id="van-toast" />
+
+<!-- 选择退货退款弹窗 -->
+<van-popup show="{{ showChoosePopup }}" position="bottom" round bind:close="closeChoosePopup">
+  <view class="choose-popup">
+    <view class="popup-header">请选择处理方式</view>
+    <view class="choose-content">
+      <!-- 仅退款选项 -->
+      <view class="choose-option" bindtap="handleChooseRefundOnly">
+        <view class="option-icon refund-only">
+          <van-icon name="cash-on-delivery" size="56rpx" />
+        </view>
+        <view class="option-text">
+          <view class="option-title">仅退款</view>
+          <view class="option-desc">无需寄回食品，直接退款</view>
+        </view>
+      </view>
+      <!-- 退货退款选项 -->
+      <view class="choose-option" bindtap="handleChooseRefund">
+        <view class="option-icon refund">
+          <van-icon name="money-circle-o" size="56rpx" />
+        </view>
+        <view class="option-text">
+          <view class="option-title">退货退款</view>
+          <view class="option-desc">需要寄回食品，退款原路返回</view>
+        </view>
+      </view>
+    </view>
+    <view class="popup-footer">
+      <van-button round block type="default" bind:click="closeChoosePopup">取消</van-button>
+    </view>
+  </view>
+</van-popup>
+
+<!-- 退货退款表单弹窗 -->
+<van-popup show="{{ showRefundFormPopup }}" position="bottom" round bind:close="closeRefundFormPopup">
+  <view class="refund-form-popup">
+    <view class="popup-header">申请退货退款</view>
+    <view class="popup-content">
+      <view class="refund-reason">
+        <view class="reason-label">退款原因</view>
+        <van-radio-group value="{{ refundReason }}" bind:change="onRefundReasonChange">
+          <van-radio name="食品质量问题" checked-color="#07c160">食品质量问题</van-radio>
+          <van-radio name="食品与描述不符" checked-color="#07c160">食品与描述不符</van-radio>
+          <van-radio name="收到食品少件/错件" checked-color="#07c160">收到食品少件/错件</van-radio>
+          <van-radio name="不想要了" checked-color="#07c160">不想要了</van-radio>
+          <van-radio name="其他原因" checked-color="#07c160">其他原因</van-radio>
+        </van-radio-group>
+      </view>
+      <view class="refund-detail">
+        <view class="detail-label">详细说明</view>
+        <textarea class="detail-input" placeholder="请详细描述退款原因" bindinput="onRefundDetailInput" />
+      </view>
+    </view>
+    <view class="popup-footer">
+      <van-button round block type="default" bind:click="closeRefundFormPopup">取消</van-button>
+      <van-button round block type="primary" bind:click="submitRefund">提交申请</van-button>
+    </view>
+  </view>
+</van-popup>
+
+<wxs module="utils">
+function mult(val1, val2) {
+  if (!val1 || !val2) return '0.00'
+  var v1 = parseFloat(val1)
+  var v2 = parseInt(val2)
+  if (isNaN(v1) || isNaN(v2)) return '0.00'
+  return (v1 * v2).toFixed(2)
+}
+
+function formatPrice(value) {
+  if (value === null || value === undefined) return '0.00'
+  return Number(value).toFixed(2)
+}
+
+module.exports = {
+  mult: mult,
+  formatPrice: formatPrice
+}
+</wxs>

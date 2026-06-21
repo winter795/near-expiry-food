@@ -1,0 +1,721 @@
+/* pages/order-detail/order-detail.wxss */
+.container {
+  padding-bottom: 120rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 订单状态卡片 */
+.order-status-card {
+  background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+  padding: 40rpx 30rpx;
+  color: #fff;
+}
+
+.status-tag {
+  display: inline-block;
+  padding: 10rpx 24rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 30rpx;
+  font-size: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.order-no {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.copy-icon {
+  margin-left: 16rpx;
+  padding: 4rpx 16rpx;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+/* 时间线 */
+.timeline-section {
+  margin: 20rpx;
+  padding: 30rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30rpx;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 40rpx;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15rpx;
+  top: 20rpx;
+  bottom: 20rpx;
+  width: 2rpx;
+  background: #e0e0e0;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 40rpx;
+}
+
+.timeline-item.last {
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -34rpx;
+  top: 6rpx;
+  width: 20rpx;
+  height: 20rpx;
+  background: #fff;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 50%;
+}
+
+.timeline-item.completed .timeline-dot {
+  border-color: #27ae60;
+}
+
+.timeline-item.completed .dot-inner {
+  width: 12rpx;
+  height: 12rpx;
+  background: #27ae60;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.timeline-content {
+  padding-left: 20rpx;
+}
+
+.timeline-desc {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.timeline-item.completed .timeline-desc {
+  color: #27ae60;
+  font-weight: 500;
+}
+
+.timeline-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 信息区块 */
+.info-section {
+  margin: 20rpx;
+  padding: 30rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+/* 物流卡片 */
+.logistics-card {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+}
+
+.logistics-icon {
+  margin-right: 20rpx;
+}
+
+.logistics-info {
+  flex: 1;
+}
+
+.logistics-company {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 6rpx;
+}
+
+.logistics-no {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.logistics-tip {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 食品列表 */
+.goods-list {
+  padding: 0;
+}
+
+.goods-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.goods-item:last-child {
+  border-bottom: none;
+}
+
+.goods-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-top: 1rpx solid #f0f0f0;
+  margin-top: 10rpx;
+}
+
+.goods-footer-label {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.goods-footer-value {
+  font-size: 32rpx;
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+.goods-img {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  background: #f5f5f5;
+}
+
+.goods-info {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.goods-info {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.goods-spec {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.goods-expiry {
+  margin-top: 6rpx;
+}
+
+.expiry-tag {
+  background: #fff3e0;
+  color: #e65100;
+  font-size: 22rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.goods-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  margin-left: 20rpx;
+}
+
+.goods-price {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.goods-quantity {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+/* 商家信息卡片 */
+.merchant-card {
+  padding: 24rpx;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+}
+
+.merchant-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.merchant-logo {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #fff;
+  margin-right: 20rpx;
+}
+
+.merchant-info {
+  flex: 1;
+}
+
+.merchant-name {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.merchant-status {
+  font-size: 24rpx;
+  color: #27ae60;
+}
+
+.merchant-detail {
+  padding-top: 20rpx;
+  border-top: 1rpx solid #e8e8e8;
+}
+
+.detail-row {
+  display: flex;
+  margin-bottom: 12rpx;
+}
+
+.detail-row:last-child {
+  margin-bottom: 0;
+}
+
+.detail-label {
+  width: 140rpx;
+  font-size: 26rpx;
+  color: #999;
+}
+
+.detail-value {
+  flex: 1;
+  font-size: 26rpx;
+  color: #333;
+}
+
+/* 收货信息 */
+.address-card {
+  padding: 20rpx;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+}
+
+.address-row {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.address-row:last-child {
+  margin-bottom: 0;
+}
+
+.address-row .label {
+  width: 140rpx;
+  font-size: 26rpx;
+  color: #999;
+}
+
+.address-row .value {
+  flex: 1;
+  font-size: 26rpx;
+  color: #333;
+}
+
+/* 金额信息 */
+.amount-card {
+  padding: 20rpx;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+}
+
+.amount-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.amount-row:last-child {
+  margin-bottom: 0;
+}
+
+.amount-row .label {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.amount-row .value {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.amount-row.total .value {
+  color: #e74c3c;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding: 20rpx 30rpx;
+  background: #fff;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.bottom-bar van-button {
+  margin-left: 20rpx;
+}
+
+/* 售后信息卡片 */
+.after-sale-card {
+  padding: 24rpx;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+}
+
+.after-sale-info {
+  margin-bottom: 16rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.after-sale-info .info-label {
+  color: #666;
+  font-size: 26rpx;
+}
+
+.after-sale-info .info-value {
+  color: #333;
+  font-size: 26rpx;
+}
+
+.after-sale-type {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.type-tag {
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  margin-right: 16rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36rpx;
+}
+
+.type-tag.refund-only {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.type-tag.return {
+  background: #e3f2fd;
+  color: #2196f3;
+}
+
+.status-text {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.after-sale-desc {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.after-sale-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+/* 物流弹窗 */
+.return-popup {
+  padding: 30rpx;
+}
+
+.popup-header {
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.popup-content {
+  padding: 0 20rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.popup-footer {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 40rpx;
+}
+
+/* 商家退货地址信息 */
+.return-address-info {
+  background: #f5f9f0;
+  border: 1rpx solid #d4e6cf;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+/* 物流公司选择器 */
+.logistics-company-picker {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #eee;
+  background-color: #f0f0f0;
+}
+
+.picker-label {
+  font-size: 28rpx;
+  color: #333;
+  width: 160rpx;
+}
+
+.logistics-company-picker .picker-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  text-align: right;
+  padding-right: 40rpx;
+}
+
+.logistics-company-picker .picker-value.placeholder {
+  color: #999;
+}
+
+.logistics-company-picker picker {
+  flex: 1;
+}
+
+.return-address-title {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 26rpx;
+  color: #2e7d32;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.return-address-detail {
+  padding-left: 40rpx;
+}
+
+.return-contact {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.return-address {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* 时间线分隔线 */
+.timeline-divider {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  margin: 10rpx 0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1rpx;
+  background: #e0e0e0;
+}
+
+.divider-text {
+  padding: 0 20rpx;
+  font-size: 24rpx;
+  color: #999;
+  white-space: nowrap;
+}
+
+/* 退款时间线样式 */
+.timeline-refund .timeline-item.refund-item .timeline-dot.refund-dot {
+  border-color: #ff9800;
+}
+
+.timeline-refund .timeline-item.refund-item.refund-item.completed .timeline-dot.refund-dot {
+  border-color: #ff9800;
+}
+
+.timeline-refund .timeline-item.refund-item.completed .refund-dot .dot-inner {
+  background: #ff9800;
+}
+
+.timeline-refund .timeline-item.refund-item.completed .timeline-desc {
+  color: #ff9800;
+  font-weight: 500;
+}
+
+
+/* 物流单号样式 */
+.shipping-no {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+  font-weight: normal;
+}
+
+/* 售后详情卡片增强 */
+.after-sale-card {
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  border: 1rpx solid #f0f0f0;
+}
+
+.after-sale-type {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.type-badge.refund-badge {
+  background: #fff3e0;
+  color: #ff9800;
+}
+
+.type-badge.return-badge {
+  background: #e3f2fd;
+  color: #2196f3;
+}
+
+
+.status-label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.status-label.pending,
+.status-label.approved,
+.status-label.returning {
+  color: #ff9800;
+}
+
+.status-label.success,
+.status-label.completed,
+.status-label.refunded {
+  color: #4caf50;
+}
+
+.status-label.rejected {
+  color: #ef4444;
+}
+
+.status-label.processing,
+.status-label.shipped {
+  color: #2196f3;
+}
+
+.after-sale-reason {
+  padding: 16rpx 0;
+  border-top: 1rpx solid #f0f0f0;
+  font-size: 26rpx;
+}
+
+.reason-label {
+  color: #999;
+}
+
+.reason-text {
+  color: #666;
+}
+
+.shipping-info {
+  padding: 12rpx 0;
+  font-size: 26rpx;
+  border-top: 1rpx dashed #f0f0f0;
+}
+
+.shipping-label {
+  color: #999;
+}
+
+.shipping-value {
+  color: #333;
+  font-weight: 500;
+}
+
+.after-sale-actions {
+  display: flex;
+  gap: 20rpx;
+  padding-top: 20rpx;
+  margin-top: 10rpx;
+  border-top: 1rpx solid #f0f0f0;
+}

@@ -1,0 +1,628 @@
+/* pages/orders/orders.wxss */
+
+/* 页面容器 */
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+/* 自定义tabs样式 */
+.custom-tabs {
+  display: flex !important;
+  flex-direction: row !important;
+  background: #fff !important;
+  border-bottom: 1rpx solid #eee !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 80rpx !important;
+}
+
+.order-tab-item {
+  flex: 1;
+  padding: 24rpx 0 !important;
+  text-align: center;
+  font-size: 26rpx;
+  color: #646566;
+  position: relative;
+  display: block !important;
+  visibility: visible !important;
+}
+
+.order-tab-item.active {
+  color: #27ae60;
+  font-weight: 500;
+}
+
+.order-tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background: #27ae60;
+  border-radius: 2rpx;
+}
+
+/* 红点提示 */
+.red-dot {
+  display: inline-block;
+  width: 12rpx;
+  height: 12rpx;
+  background: #ee0a24;
+  border-radius: 50%;
+  margin-left: 6rpx;
+  vertical-align: middle;
+}
+
+/* 订单卡片 */
+.order-list {
+  padding: 20rpx;
+  padding-bottom: 20rpx;
+}
+
+.order-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.order-no {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.order-status {
+  font-size: 26rpx;
+}
+
+.order-status.pending_payment { color: #e67e22; }
+.order-status.pending_shipment { color: #3498db; }
+.order-status.shipped { color: #9b59b6; }
+.order-status.pending_receipt { color: #9b59b6; }
+.order-status.completed { color: #27ae60; }
+.order-status.cancelled { color: #999; }
+.order-status.refunding { color: #f39c12; }
+.order-status.refunded { color: #27ae60; }
+
+.order-items {
+  padding: 20rpx;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.order-item:last-child {
+  margin-bottom: 0;
+}
+
+.item-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  background-color: #f5f5f5;
+}
+
+.item-info {
+  flex: 1;
+  margin-left: 16rpx;
+}
+
+.item-name {
+  font-size: 28rpx;
+  color: #1e293b;
+  margin-bottom: 8rpx;
+}
+
+.item-spec {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.item-price {
+  font-size: 28rpx;
+  color: #1e293b;
+}
+
+.order-footer {
+  padding: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.footer-row .total-price {
+  flex-shrink: 0;
+  max-width: 60%;
+}
+
+.footer-row .order-actions {
+  flex-shrink: 0;
+  display: flex;
+  gap: 12rpx;
+  justify-content: flex-end;
+}
+
+.order-footer .order-actions {
+  flex: 1;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.refund-success-tag {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.refund-success-tag .van-tag {
+  font-size: 24rpx;
+  padding: 8rpx 16rpx;
+}
+
+.total-price {
+  font-size: 26rpx;
+  color: #333;
+  margin-bottom: 0;
+  white-space: nowrap;
+  flex-shrink: 1;
+}
+
+.total-price .price {
+  color: #e67e22;
+  font-weight: bold;
+  font-size: 30rpx;
+}
+
+.total-price .price::before {
+  content: '¥';
+}
+
+.price-with-shipping {
+  font-size: 24rpx;
+  color: #666;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.price-with-shipping .price {
+  color: #e67e22;
+  font-size: 26rpx;
+}
+
+.price-with-shipping .price::before {
+  content: '¥';
+}
+
+.cancelled-tag {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16rpx;
+}
+
+.cancelled-tag .van-tag {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+}
+
+.order-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.action-btns {
+  display: inline-flex;
+  gap: 16rpx;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  vertical-align: middle;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.action-btns van-button {
+  --van-button-small-height: 52rpx;
+  min-width: 100rpx;
+  flex-shrink: 0;
+}
+
+.action-btns .status-text {
+  font-size: 24rpx;
+  color: #666;
+  padding: 8rpx 16rpx;
+  flex-shrink: 0;
+}
+
+/* 空状态 */
+.empty {
+  text-align: center;
+  padding: 200rpx 40rpx;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  padding: 40rpx;
+  color: #999;
+}
+
+.load-text {
+  font-size: 24rpx;
+}
+
+/* 支付弹窗 */
+.pay-dialog {
+  padding: 30rpx;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+}
+
+.pay-dialog-header {
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.pay-amount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  margin-bottom: 30rpx;
+}
+
+.pay-amount-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.pay-amount-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #e67e22;
+}
+
+.pay-shipping-fee {
+  text-align: right;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+  padding-right: 10rpx;
+}
+
+.pay-methods {
+  margin-bottom: 30rpx;
+}
+
+.pay-method-title {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.pay-method-list {
+  display: flex;
+  gap: 20rpx;
+}
+
+.pay-method-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 24rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.pay-method-item.active {
+  border-color: #27ae60;
+  color: #27ae60;
+  background-color: rgba(39, 174, 96, 0.05);
+}
+
+.pay-method-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 20rpx;
+}
+
+.balance-tip {
+  font-size: 22rpx;
+  color: #ff9800;
+  margin-top: 4rpx;
+}
+
+.pay-dialog-footer {
+  display: flex;
+  gap: 20rpx;
+}
+
+.pay-dialog-footer van-button {
+  flex: 1;
+}
+
+/* 支付密码输入弹窗 */
+.password-dialog {
+  padding: 30rpx;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+}
+
+.password-dialog-header {
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 40rpx;
+  color: #323233;
+}
+
+.password-dialog-content {
+  margin-bottom: 40rpx;
+}
+
+.password-input {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 24rpx;
+  font-size: 32rpx;
+  border: 2rpx solid #ebedf0;
+  border-radius: 12rpx;
+  box-sizing: border-box;
+}
+
+.password-dialog-footer {
+  display: flex;
+  gap: 24rpx;
+}
+
+.password-dialog-footer van-button {
+  flex: 1;
+}
+
+/* 支付成功弹窗 */
+.pay-success-dialog {
+  padding: 60rpx 30rpx;
+  text-align: center;
+}
+
+.pay-success-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-top: 20rpx;
+}
+
+.pay-success-desc {
+  font-size: 26rpx;
+  color: #666;
+  margin: 20rpx 0 40rpx;
+}
+
+.choose-popup {
+  padding: 30rpx;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+}
+
+.choose-content {
+  padding: 20rpx 10rpx;
+}
+
+.choose-option {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border: 2rpx solid #ebedf0;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  background-color: #fff;
+}
+
+.choose-option:active {
+  background-color: #f7f8fa;
+}
+
+.option-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.option-icon.refund {
+  background-color: #e6f7f0;
+  color: #07c160;
+}
+
+
+.option-text {
+  flex: 1;
+}
+
+.option-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #323233;
+  margin-bottom: 8rpx;
+}
+
+.option-desc {
+  font-size: 24rpx;
+  color: #969799;
+}
+
+.refund-form-popup {
+  padding: 30rpx;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+}
+
+.popup-header {
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  padding: 20rpx 0 30rpx;
+  color: #323233;
+}
+
+.popup-content {
+  padding: 0 10rpx;
+}
+
+.refund-reason {
+  margin-bottom: 30rpx;
+}
+
+.reason-label,
+.detail-label {
+  font-size: 28rpx;
+  color: #323233;
+  margin-bottom: 20rpx;
+  font-weight: 500;
+}
+
+.refund-reason van-radio {
+  display: block;
+  padding: 16rpx 0;
+}
+
+.refund-detail {
+  margin-bottom: 20rpx;
+}
+
+.detail-input {
+  width: 100%;
+  height: 160rpx;
+  padding: 20rpx;
+  background-color: #f7f8fa;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #323233;
+  box-sizing: border-box;
+}
+
+.popup-footer {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 30rpx;
+}
+
+.popup-footer van-button {
+  flex: 1;
+}
+
+.return-tip {
+  font-size: 26rpx;
+  color: #666;
+  padding: 16rpx 0;
+  margin-bottom: 16rpx;
+}
+
+/* 物流公司选择器 */
+.logistics-company-picker {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.logistics-company-picker .picker-label {
+  font-size: 28rpx;
+  color: #333;
+  width: 160rpx;
+}
+
+.logistics-company-picker picker {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.logistics-company-picker .picker-value {
+  font-size: 28rpx;
+  color: #333;
+  text-align: right;
+  padding-right: 40rpx;
+}
+
+.logistics-company-picker .picker-value.placeholder {
+  color: #999;
+}
+
+/* picker弹出选择的列表字体大小 */
+.logistics-company-picker picker view {
+  font-size: 38rpx !important;
+}
+
+/* 商家退货地址信息 */
+.return-address-info {
+  background: #f5f9f0;
+  border: 1rpx solid #d4e6cf;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.return-address-title {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 26rpx;
+  color: #2e7d32;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.return-address-detail {
+  padding-left: 40rpx;
+}
+
+.return-contact {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.return-address {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+}

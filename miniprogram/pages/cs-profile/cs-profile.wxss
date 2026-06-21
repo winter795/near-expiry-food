@@ -1,0 +1,139 @@
+/* pages/cs-profile/cs-profile.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f5f9f0 0%, #ffffff 100%);
+  padding: 24rpx;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+  gap: 16rpx;
+  color: #6F8E6A;
+}
+
+/* 客服信息卡片 */
+.profile-card {
+  background: linear-gradient(135deg, #5F8B4C 0%, #7ba07e 100%);
+  border-radius: 32rpx;
+  padding: 40rpx;
+  display: flex;
+  align-items: center;
+  gap: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(95, 139, 76, 0.3);
+}
+
+.avatar-section {
+  position: relative;
+}
+
+.avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.5);
+  background: #e0dcc8;
+}
+
+.cs-badge {
+  position: absolute;
+  bottom: -8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #D9B382;
+  color: #1F3A1F;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.info-section {
+  flex: 1;
+}
+
+.name {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12rpx;
+}
+
+.merchant-name {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 28rpx;
+}
+
+.merchant-name i {
+  font-size: 24rpx;
+}
+
+/* 区块 */
+.section {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F4025;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.section-title::before {
+  content: '';
+  width: 8rpx;
+  height: 32rpx;
+  background: #5F8B4C;
+  border-radius: 4rpx;
+}
+
+/* 技能标签 */
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.skill-tag {
+  background: #e8f0e4;
+  color: #3A6B3A;
+  padding: 12rpx 24rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  border: 1rpx solid #c8dcc4;
+}
+
+/* 个人简介 */
+.bio-content {
+  color: #2C5238;
+  font-size: 28rpx;
+  line-height: 1.8;
+}
+
+/* 操作区域 */
+.action-section {
+  margin-top: 40rpx;
+  padding: 0 20rpx;
+}
+
+.action-section van-button {
+  background: #5F8B4C !important;
+  border-color: #5F8B4C !important;
+  font-weight: 600;
+}

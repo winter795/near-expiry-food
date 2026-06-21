@@ -1,0 +1,121 @@
+<!--pages/shopdetail/shopdetail.wxml-->
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="onBack">
+      <van-icon name="arrow-left" size="20px" color="#2C5438" />
+    </view>
+    <view class="nav-title">商家详情</view>
+    <view class="nav-actions">
+      <view bindtap="onShare">
+        <van-icon name="share-o" size="20px" color="#4F7A4C" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载商家信息 -->
+  <view wx:if="{{loadingMerchant}}" class="loading-wrap">
+    <van-loading size="30px" color="#27ae60" />
+  </view>
+
+  <!-- 商家信息卡片 -->
+  <view wx:elif="{{merchant}}" class="shop-header" bindtap="goToShopInfo">
+    <view class="shop-top">
+      <view class="shop-avatar">
+        <image wx:if="{{merchant.shopLogo}}" src="{{cdnBaseUrl + merchant.shopLogo}}" mode="aspectFill" />
+        <van-icon wx:else name="shop-o" size="36px" color="#2B542B" />
+      </view>
+      <view class="shop-info">
+        <view class="shop-name">
+          {{merchant.shopName}}
+          <text class="shop-badge" wx:if="{{merchant.approvalStatus === 'approved'}}">临期优选</text>
+        </view>
+        <view class="shop-meta">
+          <text wx:if="{{merchant.description}}">{{merchant.description}}</text>
+        </view>
+        <view class="shop-meta" wx:if="{{merchant.address}}">
+          <van-icon name="location-o" size="12px" style="margin-right:4px;" />
+          <text>{{merchant.address}}</text>
+        </view>
+        <view class="shop-meta" wx:if="{{merchant.phone}}">
+          <van-icon name="phone-o" size="12px" style="margin-right:4px;" />
+          <text>{{merchant.phone}}</text>
+        </view>
+        <view class="shop-meta" wx:if="{{merchant.businessHours}}">
+          <van-icon name="clock-o" size="12px" style="margin-right:4px;" />
+          <text>{{merchant.businessHours}}</text>
+        </view>
+      </view>
+      <view class="shop-arrow">
+        <van-icon name="arrow" size="32rpx" color="#999" />
+      </view>
+    </view>
+    <view class="shop-stats">
+      <view class="stat-item">
+        <view class="stat-value">{{products.length || '-'}}</view>
+        <view class="stat-label">在售食品</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 公告 -->
+  <view class="shop-announcement" wx:if="{{merchant && merchant.announcement}}">
+    <van-icon name="volume-o" size="14px" color="#27ae60" />
+    <text>{{merchant.announcement}}</text>
+  </view>
+
+  <!-- 商品分类Tab -->
+  <view class="category-tabs-wrapper">
+    <view class="scroll-indicator left"></view>
+    <scroll-view class="category-tabs" scroll-x enable-flex>
+      <view
+        class="tab-item {{currentCategory === '' ? 'active' : ''}}"
+        bindtap="onCategoryChange"
+        data-id=""
+      >全部食品</view>
+      <view
+        class="tab-item {{currentCategory === item.id ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="id"
+        bindtap="onCategoryChange"
+        data-id="{{item.id}}"
+      >{{item.name}}</view>
+    </scroll-view>
+    <view class="scroll-indicator right"></view>
+  </view>
+
+  <!-- 食品列表 -->
+  <view class="product-grid" wx:if="{{products.length > 0}}">
+    <view
+      class="product-card"
+      wx:for="{{products}}"
+      wx:key="id"
+      bindtap="goToDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="product-img">
+        <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" lazy-load="{{true}}" />
+        <text wx:else>{{item.name.charAt(0)}}</text>
+      </view>
+      <view class="product-title">{{item.name}}</view>
+      <view class="product-price-row">
+        <text class="product-price">¥{{item.price}}</text>
+        <text class="product-original" wx:if="{{item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{!loadingMerchant}}" class="empty-state">
+    <van-empty description="暂无食品" />
+  </view>
+
+  <!-- 加载更多 -->
+  <view wx:if="{{loading}}" class="loading-more">
+    <van-loading size="20px" color="#27ae60" />
+  </view>
+
+  <view wx:elif="{{!hasMore && products.length > 0}}" class="list-end">
+    —— 已经到底啦 ——
+  </view>
+</view>
